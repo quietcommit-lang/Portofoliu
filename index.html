@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uscatu Vlad-Iulius, web design</title>
+<style>
+  :root{--fundal:#fff;--text:#14213d;--albastru:#1d4ed8;--linie:#d9deea}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",system-ui,sans-serif;background:var(--fundal);color:var(--text);line-height:1.6;font-size:17px}
+  .pagina{max-width:880px;margin:0 auto;padding:0 24px}
+  header{padding:72px 0 56px}
+  h1{font-size:clamp(34px,6vw,58px);line-height:1.1;letter-spacing:-.02em}
+  header p{max-width:52ch;margin-top:20px;font-size:20px}
+  section{padding:48px 0;border-top:2px solid var(--text)}
+  h2{font-size:28px;margin-bottom:24px}
+  h3{font-size:21px;margin:20px 0 4px}
+  p{max-width:65ch}
+  a{color:var(--albastru)}
+  a:focus-visible{outline:3px solid var(--albastru);outline-offset:3px}
+  img{display:block;width:100%;height:auto;border:1px solid var(--linie);border-radius:6px}
+  footer{padding:28px 0;border-top:1px solid var(--linie);font-size:14px}
+</style>
+</head>
+<body>
+<div class="pagina">
+  <header>
+    <h1>Uscatu Vlad-Iulius</h1>
+    <p>Student la Universitatea Tehnică a Moldovei, din Chișinău. Învăț web design și UI/UX și fac site-uri simple și clare.</p>
+  </header>
+  <main>
+    <section>
+      <h2>Site-uri</h2>
+      <a href="frizerie/index.html"><img src="frizerie.jpg" alt="Pagina de început a site-ului Frizeria Linia"></a>
+      <h3>Frizeria Linia</h3>
+      <p>Site demonstrativ pentru o frizerie inventată: servicii, prețuri, program și contact. Se adaptează la telefon, iar ziua curentă apare evidențiată în program.</p>
+      <p><a href="frizerie/index.html">Deschide site-ul</a></p>
+    </section>
+    <section>
+      <h2>Programare</h2>
+      <h3>Agent de studiu</h3>
+      <p>Program în Python care rulează local: caută în PDF-uri, face calcule și rezolvă grinzi.</p>
+      <p><a href="https://github.com/quietcommit-lang/agent-de-studiu">Vezi codul pe GitHub</a></p>
+    </section>
+    <section>
+      <h2>Contact</h2>
+      <p>Email: <a href="mailto:uscatuvlad9@gmail.com">uscatuvlad9@gmail.com</a></p>
+    </section>
+  </main>
+  <footer>Proiectele sunt realizate cu ajutorul lui Claude (AI).</footer>
+</div>
+</body>
+</html>

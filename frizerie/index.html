@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frizeria Linia, Chișinău (site demonstrativ)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<style>
+  /* CULORI: schimbă-le aici și se schimbă în toată pagina */
+  :root{
+    --fundal:#ffffff;
+    --text:#14213d;
+    --albastru:#1d4ed8;
+    --rosu:#d62839;
+    --gri:#f2f4f8;
+    --linie:#d9deea;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Archivo,"Segoe UI",sans-serif;background:var(--fundal);color:var(--text);line-height:1.55;font-size:17px}
+  /* banda de frizer, semnul paginii */
+  .banda{height:14px;background:repeating-linear-gradient(-45deg,var(--rosu) 0 18px,#fff 18px 30px,var(--albastru) 30px 48px,#fff 48px 60px)}
+  .demo{background:var(--gri);text-align:center;font-size:14px;padding:6px 16px}
+  .pagina{max-width:1040px;margin:0 auto;padding:0 24px}
+  header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0}
+  .nume{font-weight:800;font-stretch:125%;font-size:20px}
+  nav a{color:var(--text);text-decoration:none;margin-left:24px}
+  nav a:hover{color:var(--albastru);text-decoration:underline}
+  h1{font-size:clamp(40px,8vw,88px);line-height:1.02;font-stretch:120%;font-weight:800;letter-spacing:-.02em}
+  h2{font-size:clamp(26px,4vw,36px);font-stretch:115%;margin-bottom:24px}
+  .intro{padding:48px 0 72px}
+  .intro p{max-width:46ch;margin:24px 0 32px;font-size:20px}
+  .buton{display:inline-block;background:var(--albastru);color:#fff;text-decoration:none;font-weight:700;padding:16px 28px;border-radius:6px}
+  .buton:hover{background:var(--text)}
+  a:focus-visible{outline:3px solid var(--rosu);outline-offset:3px}
+  section{padding:56px 0;border-top:2px solid var(--text)}
+  .lista{list-style:none}
+  .lista li{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--linie)}
+  .lista small{display:block;font-size:15px;opacity:.75}
+  .pret{font-weight:800;font-size:22px;white-space:nowrap}
+  .doua{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+  .program li{padding:12px}
+  .program li.azi{background:var(--albastru);color:#fff;border-radius:6px;font-weight:700}
+  address{font-style:normal}
+  address p{margin-bottom:12px}
+  footer{padding:32px 0;border-top:1px solid var(--linie);font-size:14px}
+  @media (max-width:700px){
+    .doua{grid-template-columns:1fr;gap:40px}
+    nav a:not(.ultim){display:none}
+  }
+</style>
+</head>
+<body>
+<div class="banda" aria-hidden="true"></div>
+<p class="demo">Site demonstrativ: frizeria, prețurile și adresa sunt inventate.</p>
+
+<div class="pagina">
+  <header>
+    <span class="nume">Frizeria Linia</span>
+    <nav>
+      <a href="#servicii">Servicii</a>
+      <a href="#program">Program</a>
+      <a class="ultim" href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h1>Tuns curat,<br>fără să aștepți.</h1>
+      <p>Vii la ora ta și stai direct pe scaun. Tuns, barbă și aranjat pentru bărbați și copii.</p>
+      <a class="buton" href="#contact">Programează-te</a>
+    </div>
+
+    <section id="servicii">
+      <h2>Servicii și prețuri</h2>
+      <ul class="lista">
+        <li><div>Tuns clasic<small>foarfecă și mașină, 30 de minute</small></div><span class="pret">150 lei</span></li>
+        <li><div>Tuns fade<small>trecere fină pe laterale, 45 de minute</small></div><span class="pret">180 lei</span></li>
+        <li><div>Aranjat barbă<small>contur și prosop cald, 20 de minute</small></div><span class="pret">100 lei</span></li>
+        <li><div>Tuns și barbă<small>60 de minute</small></div><span class="pret">230 lei</span></li>
+        <li><div>Tuns copii<small>până la 12 ani, 30 de minute</small></div><span class="pret">120 lei</span></li>
+      </ul>
+    </section>
+
+    <section class="doua">
+      <div id="program">
+        <h2>Program</h2>
+        <ul class="lista program">
+          <li data-zile="1,2,3,4,5"><span>Luni - Vineri</span><span>09:00 - 19:00</span></li>
+          <li data-zile="6"><span>Sâmbătă</span><span>10:00 - 16:00</span></li>
+          <li data-zile="0"><span>Duminică</span><span>închis</span></li>
+        </ul>
+      </div>
+      <div id="contact">
+        <h2>Contact</h2>
+        <address>
+          <p>Strada Exemplu 1, Chișinău</p>
+          <p>Telefon: 0XX XXX XXX</p>
+          <p>Sună și spune ziua și ora dorită.</p>
+        </address>
+      </div>
+    </section>
+  </main>
+
+  <footer>Proiect demonstrativ de web design.</footer>
+</div>
+
+<script>
+  // colorează în program ziua de azi (0 = duminică)
+  const azi = String(new Date().getDay());
+  document.querySelectorAll("[data-zile]").forEach(function (rand) {
+    if (rand.dataset.zile.split(",").includes(azi)) rand.classList.add("azi");
+  });
+</script>
+</body>
+</html>
