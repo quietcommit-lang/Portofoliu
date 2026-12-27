@@ -25,18 +25,27 @@ a{color:inherit;text-underline-offset:.2em}
 .lat{padding-inline:max(24px,calc((100vw - 1240px)/2))}
 .demo{background:var(--adanc);color:#fff;font-size:14px;padding-block:7px}
 
-/* deschiderea */
+/* deschiderea: albastrul din poză continuă în pagină */
+.intrare{position:relative;background:#02548f;color:#fff;min-height:min(calc(100svh - 36px),820px);display:flex;flex-direction:column;overflow:hidden}
+.intrare img{position:absolute;right:0;top:0;height:100%;width:min(66%,1050px);object-fit:cover;object-position:50% 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%)}
+.titlu{position:relative;margin-block:auto;padding-block:32px 64px}
+.titlu h1{max-width:8.6em}
+.titlu p{margin-top:20px;max-width:34ch;font-size:20px}
+.butoane{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.actiune.a2{background:var(--adanc);color:#fff}.actiune.a2:hover{background:#06324f}
+
+/* alegerea lungimii */
 .scena{background:var(--albastru);color:#fff;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px;overflow:hidden}
 .sus{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:24px;padding-block:12px;position:relative;z-index:1}
 .nume{font-size:23px;font-stretch:135%;text-decoration:none}
 .sus nav{display:flex;gap:26px}
 .sus nav a{text-decoration:none;padding-block:10px;font-weight:600}
 .sus nav a:hover{text-decoration:underline}
-.vorba{padding-block:8px 36px;position:relative;z-index:1}
-h1{font-size:clamp(36px,4.5vw,62px);font-stretch:112%;letter-spacing:-.025em}
+.vorba{padding-block:56px 48px;position:relative;z-index:1}
+h1{font-size:clamp(42px,6vw,84px);font-stretch:112%;letter-spacing:-.025em}
 .vorba>p{margin-top:16px;max-width:40ch;font-size:19px}
-.cap{position:relative;min-height:560px}
-.cap canvas{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:min(105%,760px);aspect-ratio:600/660}
+.cap{position:relative;min-height:600px}
+.cap canvas{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:min(98%,740px);aspect-ratio:600/660}
 fieldset{border:0;margin-top:16px}
 legend{font-weight:700;margin-bottom:6px}
 .masini{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
@@ -96,6 +105,12 @@ footer{background:var(--adanc);color:#fff;padding-block:0 32px;font-size:15px}
   .scena{grid-template-columns:minmax(0,1fr)}
   .vorba{display:contents}
   .vorba>*{position:relative;z-index:1}
+  .vorba h2{margin-top:56px}
+  .titlu{padding-block:0 48px}
+  .intrare{min-height:0}
+  .intrare img{position:static;order:-1;width:100%;height:auto;aspect-ratio:1/1.02;object-position:50% 12%;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+  .intrare .sus{position:absolute;inset:0 0 auto}
+  .titlu{margin-block:-56px 0}
   .cap{min-height:0;height:min(104vw,480px);order:1;margin-inline:-24px}
   .cap canvas{height:104%}
   .alege{order:2;padding-bottom:40px;background:var(--albastru)}
@@ -104,7 +119,6 @@ footer{background:var(--adanc);color:#fff;padding-block:0 32px;font-size:15px}
 }
 @media(max-width:560px){
   .sus nav a:not(:last-child){display:none}
-  .vorba>p{font-size:18px}
   .masini{gap:6px}
   .masini label.b span{font-size:14px}
   .optiuni label.b span{padding-inline:13px}
@@ -116,14 +130,24 @@ footer{background:var(--adanc);color:#fff;padding-block:0 32px;font-size:15px}
 <body>
 <p class="demo lat">Site demonstrativ. Frizeria, prețurile și adresa sunt inventate.</p>
 
-<header class="scena lat">
-  <div class="sus">
+<header class="intrare">
+  <img src="mullet.jpg" width="1500" height="1665" alt="Bărbat din profil, tuns mullet: breton scurt și drept, fade la tâmplă, ceafa lungă">
+  <div class="sus lat">
     <a class="nume" href="#">Linia</a>
     <nav aria-label="Pagina"><a href="#preturi">Prețuri</a><a href="#unde">Program și adresă</a><a href="#programare">Programare</a></nav>
   </div>
+  <div class="titlu lat">
+    <h1>Tunsoarea ta, la milimetru</h1>
+    <p>Mullet, fade sau clasic. Alegi lungimea aici, vii la ora ta și te așezi direct pe scaun.</p>
+    <div class="butoane"><a class="actiune" href="#programare">Programează-te</a><a class="actiune a2" href="#alegere">Alege lungimea</a></div>
+  </div>
+</header>
+
+<main>
+<section class="scena lat" id="alegere">
   <div class="vorba">
-    <h1>Vezi tunsoarea înainte să te așezi pe scaun</h1>
-    <p>Alege cât de scurt vrei. Noi te tundem exact așa.</p>
+    <h2>Cât de scurt vrei?</h2>
+    <p>Apasă și vezi din spate cum rămâne.</p>
     <form class="alege" id="alege">
       <fieldset>
         <legend>Lateralele</legend>
@@ -141,9 +165,7 @@ footer{background:var(--adanc);color:#fff;padding-block:0 32px;font-size:15px}
     </form>
   </div>
   <div class="cap"><canvas id="cap" width="1200" height="1320" role="img"></canvas></div>
-</header>
-
-<main>
+</section>
 <section class="preturi lat" id="preturi">
   <div><h2>Prețuri</h2><p>Apasă pe un serviciu și îl trecem în programare. Plătești la final, cash sau cu cardul.</p></div>
   <ul class="lista" id="lista"></ul>
@@ -172,7 +194,7 @@ footer{background:var(--adanc);color:#fff;padding-block:0 32px;font-size:15px}
   <ul class="zile" id="zile"></ul>
 </section>
 </main>
-<footer class="lat">Exemplu de web design făcut de <a href="../index.html">Uscatu Vlad-Iulius</a></footer>
+<footer class="lat">Exemplu de web design făcut de <a href="../index.html">Uscatu Vlad-Iulius</a>. Fotografie: <a href="https://unsplash.com/photos/a-man-with-a-moustache-standing-in-front-of-a-blue-wall-SmGJsVTtbsg">Good Faces, Unsplash</a></footer>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -180,6 +202,7 @@ const $=id=>document.getElementById(id);
 const SERVICII=[
   {id:'clasic',n:'Tuns clasic',d:'foarfecă și mașină, 30 de minute',p:150},
   {id:'fade',n:'Tuns fade',d:'trecere până la piele, 45 de minute',p:180},
+  {id:'mullet',n:'Tuns mullet',d:'scurt la tâmple, lung la ceafă, 50 de minute',p:200},
   {id:'barba',n:'Aranjat barbă',d:'contur și prosop cald, 20 de minute',p:100},
   {id:'ambele',n:'Tuns și barbă',d:'60 de minute',p:230},
   {id:'copii',n:'Tuns copii',d:'până la 12 ani, 30 de minute',p:120}];
