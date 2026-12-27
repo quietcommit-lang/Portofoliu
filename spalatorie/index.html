@@ -11,22 +11,21 @@
 @font-face{font-family:Titlu;src:url(fonturi/sofia-sans-extra-condensed-latin-ext-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
 @font-face{font-family:Text;src:url(fonturi/sofia-sans-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:Text;src:url(fonturi/sofia-sans-latin-ext-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
-/* CULORI: galbenul lavetei și verdele mașinii */
-:root{--laveta:#f8d31c;--verde:#0b3a2a;--verde2:#14533d;--alb:#fff;--fum:#e8efeb;--linie:#b7cac0}
+/* CULORI: negru și o singură culoare neon. Schimbi --neon și se schimbă peste tot */
+:root{--neon:#39ff5a;--negru:#060807;--text:#eef3ef;--linie:#2a322d;--lumina:0 0 18px color-mix(in srgb,var(--neon) 55%,transparent)}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
-body{font:18px/1.5 Text,"Segoe UI",sans-serif;color:var(--verde);background:var(--alb);overflow-x:clip}
-::selection{background:var(--verde);color:var(--laveta)}
+body{font:18px/1.5 Text,"Segoe UI",sans-serif;color:var(--text);background:var(--negru);color-scheme:dark;overflow-x:clip}
+::selection{background:var(--neon);color:var(--negru)}
 h1,h2,.pret,.nume{font-family:Titlu,"Arial Narrow",sans-serif;font-weight:900;line-height:.92;text-wrap:balance}
-h1{font-size:clamp(52px,6.5vw,96px);letter-spacing:-.012em}
+h1{color:var(--neon);text-shadow:0 0 28px color-mix(in srgb,var(--neon) 45%,transparent);font-size:clamp(52px,6.5vw,96px);letter-spacing:-.012em}
 h2{font-size:clamp(46px,5.6vw,80px);letter-spacing:-.01em}
 button,input{font:inherit;color:inherit}button{cursor:pointer}
 a{color:inherit;text-underline-offset:.2em}
-:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
+:focus-visible{outline:3px solid var(--neon);outline-offset:3px}
 .lat{padding-inline:max(24px,calc((100vw - 1240px)/2))}
-.demo{background:var(--verde);color:#fff;font-size:15px;padding-block:7px}
+.demo{color:var(--text);border-bottom:1px solid var(--linie);font-size:15px;padding-block:7px}
 
-.sus{background:var(--laveta)}
 .bara{display:flex;justify-content:space-between;align-items:center;padding-block:10px 0}
 .nume{font-size:38px;text-decoration:none}
 .bara nav{display:flex;gap:26px}
@@ -41,6 +40,7 @@ a{color:inherit;text-underline-offset:.2em}
 .cadru img{opacity:0;transition:opacity .35s}
 .cadru img.ales{opacity:1}
 .cadru canvas{touch-action:pan-y;cursor:none}
+.cadru .sub{position:absolute;left:4%;right:3%;top:61%;height:15%;background:radial-gradient(closest-side,var(--neon),color-mix(in srgb,var(--neon) 45%,transparent) 45%,transparent);mix-blend-mode:screen;opacity:.75;pointer-events:none} /* neonul de sub mașină, apare când o speli */
 #laveta{position:absolute;width:clamp(58px,9vw,124px);left:0;top:0;pointer-events:none;opacity:0;transition:opacity .2s;filter:drop-shadow(0 8px 8px rgba(0,0,0,.4))}
 .panou{position:absolute;inset:auto 0 0;padding-block:20px;display:flex;flex-wrap:wrap;align-items:end;gap:16px 28px;color:#fff;background:linear-gradient(transparent,rgba(12,16,14,.82) 45%)}
 fieldset{border:0}
@@ -48,17 +48,18 @@ legend{font-weight:700;margin-bottom:7px}
 .optiuni{display:flex;flex-wrap:wrap;gap:8px}
 label.b{position:relative;display:block}
 label.b input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
-label.b span{display:flex;align-items:center;min-height:48px;padding:6px 18px;border-radius:4px;background:#fff;color:var(--verde);font-weight:650}
-label.b:hover span{background:#e3eee8}
-label.b input:checked+span{background:var(--laveta)}
+label.b span{display:flex;align-items:center;min-height:48px;padding:6px 18px;border-radius:4px;background:var(--negru);color:var(--text);box-shadow:inset 0 0 0 2px #5b665f;font-weight:650}
+label.b:hover span{box-shadow:inset 0 0 0 2px var(--text)}
+label.b input:checked+span{color:var(--neon);box-shadow:inset 0 0 0 2px var(--neon),var(--lumina)}
 label.b input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
 .cat{margin-left:auto;display:flex;align-items:center;gap:22px}
 .pret{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pret,td{color:var(--neon)}
 .cat .pret{font-size:58px}
-.actiune{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 26px;border:0;border-radius:4px;background:var(--laveta);color:var(--verde);font-weight:750;font-size:19px;text-decoration:none}
-.actiune:hover{background:#ffe45c}
+.actiune{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 26px;border:0;border-radius:4px;background:var(--neon);color:var(--negru);font-weight:750;font-size:19px;text-decoration:none}
+.actiune:hover{box-shadow:0 0 30px color-mix(in srgb,var(--neon) 70%,transparent)}
 .tot{min-height:48px;padding:6px 18px;border:2px solid #fff;border-radius:4px;background:rgba(12,16,14,.5);color:#fff;font-weight:650}
-.tot:hover{background:#fff;color:var(--verde)}
+.tot:hover{background:#fff;color:var(--negru)}
 .panou :focus-visible{outline-color:#fff}
 
 /* două vopsele, două feluri de spălat */
@@ -75,32 +76,30 @@ label.b input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
 table{width:100%;border-collapse:collapse;margin-top:32px;font-variant-numeric:tabular-nums}
 th,td{padding:18px 16px;text-align:right;border-bottom:1px solid var(--linie);vertical-align:middle}
 th:first-child,td:first-child{text-align:left;padding-left:0}
-thead th{font-size:18px;font-weight:700;border-bottom:2px solid var(--verde)}
+thead th{font-size:18px;font-weight:700;border-bottom:2px solid var(--neon)}
 tbody th{font-size:23px;font-weight:750;line-height:1.2}
-tbody th small{display:block;font-size:16px;font-weight:400;color:#3c5d50;margin-top:3px}
+tbody th small{display:block;font-size:16px;font-weight:400;color:#a9b5ad;margin-top:3px}
 td{font:800 34px/1 Titlu,sans-serif;white-space:nowrap}
 .preturi>p{margin-top:18px;max-width:60ch}
 
-.rezerva{background:var(--laveta);padding-block:clamp(72px,10vw,136px)}
-.fraza{font:900 clamp(42px,6.4vw,92px)/1.34 Titlu,sans-serif;letter-spacing:-.01em;max-width:15em}
+.rezerva{border-block:1px solid var(--linie);padding-block:clamp(72px,10vw,136px)}
+.fraza{font:900 clamp(42px,6.4vw,92px)/1.42 Titlu,sans-serif;letter-spacing:-.01em;max-width:15em}
 .fraza label{white-space:nowrap}
-.fraza select{field-sizing:content;max-width:100%;font:inherit;letter-spacing:inherit;color:#fff;background:var(--verde);border:0;border-radius:6px;padding:0 .18em .04em;cursor:pointer;appearance:none;-webkit-appearance:none}
-.fraza select:hover{background:var(--verde2)}
-.fraza option{font:18px Text,sans-serif}
+.fraza select{field-sizing:content;max-width:100%;font:inherit;line-height:1.08;letter-spacing:inherit;color:var(--neon);background:var(--negru);border:0;box-shadow:inset 0 0 0 3px var(--neon),var(--lumina);border-radius:6px;padding:0 .18em .04em;cursor:pointer;appearance:none;-webkit-appearance:none}
+.fraza select:hover{background:#0d2a14}
+.fraza option{color:var(--text);background:#111613;font:18px Text,sans-serif}
 .gata{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-top:44px}
 .gata p{font-size:22px}.gata .pret{font-size:46px;margin-left:6px}
-.rezerva .actiune{background:var(--verde);color:#fff}.rezerva .actiune:hover{background:var(--verde2)}
 .nota{margin-top:20px;font-size:16px}
 
-.unde{background:var(--verde);color:#fff;padding-block:clamp(56px,8vw,96px) 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 72px}
+.unde{padding-block:clamp(56px,8vw,96px) 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 72px}
 .unde p{font-size:22px;align-self:end}
 .unde small{grid-column:1/-1;font-size:15px;margin-top:40px}
-.unde :focus-visible{outline-color:var(--laveta)}
 
 @media(max-width:900px){
   .cap{flex-direction:column;align-items:start;padding-bottom:20px}.cap p{flex:none;max-width:34ch}
   .cadru{margin-block:-9.5% -7%}
-  .panou{position:relative;background:#1b221f;padding-block:20px 28px}
+  .panou{position:relative;background:var(--negru);padding-block:20px 28px}
   .cat{margin-left:0;width:100%;justify-content:space-between}
   .unde,.alba,.mata{grid-template-columns:minmax(0,1fr)}
   .alba{padding-right:0}.mata{padding-left:0}.vopsele article div{padding-inline:24px}
@@ -129,8 +128,9 @@ td{font:800 34px/1 Titlu,sans-serif;white-space:nowrap}
     <img src="spalata.webp" data-f="spalare" alt="Mașina verde, spălată: curată, dar mată și cu zgârieturi fine">
     <img src="polish.webp" data-f="polish" class="ales" alt="Mașina verde după polish: vopsea lucioasă, cu reflexii clare">
     <img src="ceramica.webp" data-f="ceramica" alt="Mașina verde cu protecție ceramică: luciu adânc și picături de apă pe caroserie">
+    <div class="sub"></div>
     <canvas id="murdar" width="1720" height="1097" role="img" aria-label="Mașina plină de praf și noroi, cu «Spală-mă» scris cu degetul"></canvas>
-    <svg id="laveta" viewBox="0 0 120 96" aria-hidden="true"><path d="M10 20Q30 6 58 13T110 14Q118 40 110 62T104 88Q74 80 54 88T12 82Q2 56 10 20Z" fill="#f8d31c"/><path d="M20 28Q48 20 98 26M18 48Q54 40 102 46M22 68Q56 60 98 68" fill="none" stroke="#c79d00" stroke-width="3" stroke-linecap="round" opacity=".6"/><path d="M10 20Q30 6 58 13T110 14Q118 40 110 62T104 88Q74 80 54 88T12 82Q2 56 10 20Z" fill="none" stroke="#fff3a8" stroke-width="3"/></svg>
+    <svg id="laveta" viewBox="0 0 120 96" aria-hidden="true"><path d="M10 20Q30 6 58 13T110 14Q118 40 110 62T104 88Q74 80 54 88T12 82Q2 56 10 20Z" fill="#39ff5a"/><path d="M20 28Q48 20 98 26M18 48Q54 40 102 46M22 68Q56 60 98 68" fill="none" stroke="#0c8f27" stroke-width="3" stroke-linecap="round" opacity=".6"/><path d="M10 20Q30 6 58 13T110 14Q118 40 110 62T104 88Q74 80 54 88T12 82Q2 56 10 20Z" fill="none" stroke="#c4ffce" stroke-width="3"/></svg>
   </div>
   <div class="panou lat">
     <fieldset><legend>Ce lucrare vrei să vezi?</legend><div class="optiuni" id="lucrare"></div></fieldset>
@@ -162,7 +162,7 @@ td{font:800 34px/1 Titlu,sans-serif;white-space:nowrap}
 </main>
 <footer class="unde lat" id="unde">
   <h2>Spălăm zilnic, de la 8 la 20</h2><p>Strada Exemplu 10, intrarea din curte.<br>Cât lucrăm, ai cafea și Wi-Fi.</p>
-  <small>Exemplu de web design făcut de <a href="../index.html">Uscatu Vlad-Iulius</a>. Fotografii de pe Unsplash: <a href="https://unsplash.com/photos/2e07u8GXe3I">Oli Woodman</a>, <a href="https://unsplash.com/photos/NNbnpjhtbRA">Oleksii Holovachko</a>, <a href="https://unsplash.com/photos/M09yaKs0z1I">Caspar Rae</a>. La mașina verde, murdăria și luciul sunt adăugate digital.</small>
+  <small>Exemplu de web design făcut de <a href="../index.html">Uscatu Vlad-Iulius</a>. Fotografii de pe Unsplash: <a href="https://unsplash.com/photos/2e07u8GXe3I">Oli Woodman</a>, <a href="https://unsplash.com/photos/NNbnpjhtbRA">Oleksii Holovachko</a>, <a href="https://unsplash.com/photos/M09yaKs0z1I">Caspar Rae</a>. La mașina verde, murdăria, luciul și neonul sunt adăugate digital.</small>
 </footer>
 
 <script>
