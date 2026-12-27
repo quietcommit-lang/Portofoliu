@@ -3,115 +3,297 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Frizeria Linia, Chișinău (site demonstrativ)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<title>Frizeria Linia (site demonstrativ)</title>
+<meta name="description" content="Exemplu de site pentru o frizerie: alegi tunsoarea, vezi cum arată și pregătești programarea.">
 <style>
-  /* CULORI: schimbă-le aici și se schimbă în toată pagina */
-  :root{
-    --fundal:#ffffff;
-    --text:#14213d;
-    --albastru:#1d4ed8;
-    --rosu:#d62839;
-    --gri:#f2f4f8;
-    --linie:#d9deea;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:Archivo,"Segoe UI",sans-serif;background:var(--fundal);color:var(--text);line-height:1.55;font-size:17px}
-  /* banda de frizer, semnul paginii */
-  .banda{height:14px;background:repeating-linear-gradient(-45deg,var(--rosu) 0 18px,#fff 18px 30px,var(--albastru) 30px 48px,#fff 48px 60px)}
-  .demo{background:var(--gri);text-align:center;font-size:14px;padding:6px 16px}
-  .pagina{max-width:1040px;margin:0 auto;padding:0 24px}
-  header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0}
-  .nume{font-weight:800;font-stretch:125%;font-size:20px}
-  nav a{color:var(--text);text-decoration:none;margin-left:24px}
-  nav a:hover{color:var(--albastru);text-decoration:underline}
-  h1{font-size:clamp(40px,8vw,88px);line-height:1.02;font-stretch:120%;font-weight:800;letter-spacing:-.02em}
-  h2{font-size:clamp(26px,4vw,36px);font-stretch:115%;margin-bottom:24px}
-  .intro{padding:48px 0 72px}
-  .intro p{max-width:46ch;margin:24px 0 32px;font-size:20px}
-  .buton{display:inline-block;background:var(--albastru);color:#fff;text-decoration:none;font-weight:700;padding:16px 28px;border-radius:6px}
-  .buton:hover{background:var(--text)}
-  a:focus-visible{outline:3px solid var(--rosu);outline-offset:3px}
-  section{padding:56px 0;border-top:2px solid var(--text)}
-  .lista{list-style:none}
-  .lista li{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--linie)}
-  .lista small{display:block;font-size:15px;opacity:.75}
-  .pret{font-weight:800;font-size:22px;white-space:nowrap}
-  .doua{display:grid;grid-template-columns:1fr 1fr;gap:56px}
-  .program li{padding:12px}
-  .program li.azi{background:var(--albastru);color:#fff;border-radius:6px;font-weight:700}
-  address{font-style:normal}
-  address p{margin-bottom:12px}
-  footer{padding:32px 0;border-top:1px solid var(--linie);font-size:14px}
-  @media (max-width:700px){
-    .doua{grid-template-columns:1fr;gap:40px}
-    nav a:not(.ultim){display:none}
-  }
+@font-face{font-family:Anybody;src:url(fonturi/anybody-latin.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Anybody;src:url(fonturi/anybody-latin-ext.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Hanken;src:url(fonturi/hanken-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Hanken;src:url(fonturi/hanken-latin-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+/* CULORI: albastrul lichidului în care stau pieptenii, chihlimbarul pieptenelui, albul pelerinei */
+:root{--albastru:#0b62a0;--adanc:#083f69;--deschis:#dcecf5;--piepten:#f2a93b;--cerneala:#0c2a40;--alb:#fff;--linie:#b9d3e2}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{font:17px/1.55 Hanken,"Segoe UI",sans-serif;color:var(--cerneala);background:var(--alb);overflow-x:clip}
+::selection{background:var(--piepten);color:var(--cerneala)}
+h1,h2,.pret,.nume{font-family:Anybody,Hanken,sans-serif;font-weight:800;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,54px);font-stretch:118%;letter-spacing:-.02em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--piepten);outline-offset:3px}
+.lat{padding-inline:max(24px,calc((100vw - 1240px)/2))}
+.demo{background:var(--adanc);color:#fff;font-size:14px;padding-block:7px}
+
+/* deschiderea */
+.scena{background:var(--albastru);color:#fff;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px;overflow:hidden}
+.sus{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:24px;padding-block:12px;position:relative;z-index:1}
+.nume{font-size:23px;font-stretch:135%;text-decoration:none}
+.sus nav{display:flex;gap:26px}
+.sus nav a{text-decoration:none;padding-block:10px;font-weight:600}
+.sus nav a:hover{text-decoration:underline}
+.vorba{padding-block:8px 36px;position:relative;z-index:1}
+h1{font-size:clamp(36px,4.5vw,62px);font-stretch:112%;letter-spacing:-.025em}
+.vorba>p{margin-top:16px;max-width:40ch;font-size:19px}
+.cap{position:relative;min-height:560px}
+.cap canvas{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:min(105%,760px);aspect-ratio:600/660}
+fieldset{border:0;margin-top:16px}
+legend{font-weight:700;margin-bottom:6px}
+.masini{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.optiuni{display:flex;flex-wrap:wrap;gap:8px}
+label.b{position:relative;display:block;cursor:pointer}
+label.b input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+label.b span{display:flex;align-items:center;justify-content:center;min-height:46px;padding:8px 16px;background:var(--adanc);border-radius:6px;font-weight:600;text-align:center;line-height:1.2}
+label.b:hover span{background:#06324f}
+label.b input:checked+span{background:var(--piepten);color:var(--cerneala)}
+label.b input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
+.masini label.b span{flex-direction:column;padding:0 4px 9px;font-size:15px;overflow:hidden}
+.masini canvas{width:100%;height:46px;display:block;margin-bottom:7px}
+.rezumat{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:20px}
+.rezumat p{font-size:19px;font-weight:600}
+.rezumat .pret{font-size:34px;font-stretch:112%;display:block;font-variant-numeric:tabular-nums}
+.actiune{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 26px;border:0;border-radius:6px;background:var(--piepten);color:var(--cerneala);font-weight:700;font-size:18px;text-decoration:none}
+.actiune:hover{background:#ffc163}
+
+/* preturi */
+.preturi{padding-block:clamp(64px,9vw,120px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px 64px}
+.preturi>div p{margin-top:16px;max-width:34ch}
+.lista{list-style:none}
+.lista li+li{border-top:1px solid var(--linie)}
+.lista button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;align-items:center;text-align:left;background:none;border:0;padding:20px 12px;margin-inline:-12px;width:calc(100% + 24px);border-radius:6px}
+.lista button:hover{background:var(--deschis)}
+.lista b{font-size:22px;line-height:1.25}
+.lista small{grid-column:1;font-size:16px;color:#3d5a6e}
+.lista .pret{grid-column:2;grid-row:1/3;font-size:30px;font-stretch:108%;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* programare */
+.programare{background:var(--deschis);padding-block:clamp(64px,9vw,120px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px 72px;align-items:start}
+.programare label.b span{background:#fff}
+.programare label.b:hover span{background:#c4dfee}
+.programare label.b input:checked+span{background:var(--albastru);color:#fff}
+.programare label.b input:focus-visible+span,.programare :focus-visible{outline-color:var(--albastru)}
+.programare fieldset{margin-top:28px}
+.camp{display:block;margin-top:28px;font-weight:700}
+.camp input{display:block;width:100%;max-width:360px;min-height:52px;margin-top:8px;padding:10px 14px;border:1.5px solid #5d89a5;border-radius:6px;background:#fff;font-weight:400}
+.gresit{color:#a11d2b;font-weight:700;margin-top:8px}
+.programare .actiune{margin-top:28px}
+.bilet{background:#fff;border-radius:6px;padding:28px;position:sticky;top:24px}
+.bilet h3{font-size:21px;line-height:1.25}
+.bilet blockquote{margin-block:14px 20px;font-size:19px}
+.bilet button{min-height:48px;padding:10px 20px;border-radius:6px;border:2px solid var(--albastru);background:none;color:var(--albastru);font-weight:700}
+.bilet button:hover{background:var(--deschis)}
+.bilet small{display:block;margin-top:16px;font-size:15px;color:#3d5a6e}
+
+/* unde si cand */
+.unde{background:var(--adanc);color:#fff;padding-block:clamp(64px,9vw,112px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 72px}
+.unde address{font-style:normal;font-size:20px;margin-top:20px}
+.zile{list-style:none;font-size:20px;font-variant-numeric:tabular-nums}
+.zile li{display:flex;justify-content:space-between;gap:16px;padding:9px 14px;border-radius:6px}
+.zile .azi{background:var(--piepten);color:var(--cerneala);font-weight:700}
+footer{background:var(--adanc);color:#fff;padding-block:0 32px;font-size:15px}
+
+@media(max-width:900px){
+  .scena{grid-template-columns:minmax(0,1fr)}
+  .vorba{display:contents}
+  .vorba>*{position:relative;z-index:1}
+  .cap{min-height:0;height:min(104vw,480px);order:1;margin-inline:-24px}
+  .cap canvas{height:104%}
+  .alege{order:2;padding-bottom:40px;background:var(--albastru)}
+  .preturi,.programare,.unde{grid-template-columns:minmax(0,1fr)}
+  .bilet{position:static}
+}
+@media(max-width:560px){
+  .sus nav a:not(:last-child){display:none}
+  .vorba>p{font-size:18px}
+  .masini{gap:6px}
+  .masini label.b span{font-size:14px}
+  .optiuni label.b span{padding-inline:13px}
+  .rezumat .actiune{width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="banda" aria-hidden="true"></div>
-<p class="demo">Site demonstrativ: frizeria, prețurile și adresa sunt inventate.</p>
+<p class="demo lat">Site demonstrativ. Frizeria, prețurile și adresa sunt inventate.</p>
 
-<div class="pagina">
-  <header>
-    <span class="nume">Frizeria Linia</span>
-    <nav>
-      <a href="#servicii">Servicii</a>
-      <a href="#program">Program</a>
-      <a class="ultim" href="#contact">Contact</a>
-    </nav>
-  </header>
+<header class="scena lat">
+  <div class="sus">
+    <a class="nume" href="#">Linia</a>
+    <nav aria-label="Pagina"><a href="#preturi">Prețuri</a><a href="#unde">Program și adresă</a><a href="#programare">Programare</a></nav>
+  </div>
+  <div class="vorba">
+    <h1>Vezi tunsoarea înainte să te așezi pe scaun</h1>
+    <p>Alege cât de scurt vrei. Noi te tundem exact așa.</p>
+    <form class="alege" id="alege">
+      <fieldset>
+        <legend>Lateralele</legend>
+        <div class="masini" id="masini"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Cât urcă fade-ul</legend>
+        <div class="optiuni" id="fade"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Părul de sus</legend>
+        <div class="optiuni" id="varf"></div>
+      </fieldset>
+      <div class="rezumat"><p aria-live="polite"><span class="pret" id="pret"></span><span id="fel"></span></p><a class="actiune" href="#programare" id="vreau">Vreau tunsoarea asta</a></div>
+    </form>
+  </div>
+  <div class="cap"><canvas id="cap" width="1200" height="1320" role="img"></canvas></div>
+</header>
 
-  <main>
-    <div class="intro">
-      <h1>Tuns curat,<br>fără să aștepți.</h1>
-      <p>Vii la ora ta și stai direct pe scaun. Tuns, barbă și aranjat pentru bărbați și copii.</p>
-      <a class="buton" href="#contact">Programează-te</a>
-    </div>
+<main>
+<section class="preturi lat" id="preturi">
+  <div><h2>Prețuri</h2><p>Apasă pe un serviciu și îl trecem în programare. Plătești la final, cash sau cu cardul.</p></div>
+  <ul class="lista" id="lista"></ul>
+</section>
 
-    <section id="servicii">
-      <h2>Servicii și prețuri</h2>
-      <ul class="lista">
-        <li><div>Tuns clasic<small>foarfecă și mașină, 30 de minute</small></div><span class="pret">150 lei</span></li>
-        <li><div>Tuns fade<small>trecere fină pe laterale, 45 de minute</small></div><span class="pret">180 lei</span></li>
-        <li><div>Aranjat barbă<small>contur și prosop cald, 20 de minute</small></div><span class="pret">100 lei</span></li>
-        <li><div>Tuns și barbă<small>60 de minute</small></div><span class="pret">230 lei</span></li>
-        <li><div>Tuns copii<small>până la 12 ani, 30 de minute</small></div><span class="pret">120 lei</span></li>
-      </ul>
-    </section>
+<section class="programare lat" id="programare">
+  <form id="f" novalidate>
+    <h2>Când vii?</h2>
+    <fieldset><legend>Serviciul</legend><div class="optiuni" id="serviciu"></div></fieldset>
+    <fieldset><legend>Ziua</legend><div class="optiuni" id="zi"></div></fieldset>
+    <fieldset><legend>Ora</legend><div class="optiuni" id="ora"></div></fieldset>
+    <label class="camp" for="cine">Numele tău<input id="cine" autocomplete="given-name" aria-describedby="gresit"></label>
+    <p class="gresit" id="gresit" role="alert"></p>
+    <button class="actiune" type="submit">Pregătește mesajul</button>
+  </form>
+  <aside class="bilet" aria-live="polite">
+    <h3>Mesajul pentru frizerie</h3>
+    <blockquote id="mesaj"></blockquote>
+    <button type="button" id="copiaza">Copiază mesajul</button>
+    <small id="nota">Acesta este un exemplu, deci mesajul nu pleacă nicăieri. Pe un site real ajunge direct la frizerie.</small>
+  </aside>
+</section>
 
-    <section class="doua">
-      <div id="program">
-        <h2>Program</h2>
-        <ul class="lista program">
-          <li data-zile="1,2,3,4,5"><span>Luni - Vineri</span><span>09:00 - 19:00</span></li>
-          <li data-zile="6"><span>Sâmbătă</span><span>10:00 - 16:00</span></li>
-          <li data-zile="0"><span>Duminică</span><span>închis</span></li>
-        </ul>
-      </div>
-      <div id="contact">
-        <h2>Contact</h2>
-        <address>
-          <p>Strada Exemplu 1, Chișinău</p>
-          <p>Telefon: 0XX XXX XXX</p>
-          <p>Sună și spune ziua și ora dorită.</p>
-        </address>
-      </div>
-    </section>
-  </main>
-
-  <footer>Proiect demonstrativ de web design.</footer>
-</div>
+<section class="unde lat" id="unde">
+  <div><h2>Unde ne găsești</h2><address>Strada Exemplu 1, Chișinău<br>Telefon 0XX XXX XXX</address></div>
+  <ul class="zile" id="zile"></ul>
+</section>
+</main>
+<footer class="lat">Exemplu de web design făcut de <a href="../index.html">Uscatu Vlad-Iulius</a></footer>
 
 <script>
-  // colorează în program ziua de azi (0 = duminică)
-  const azi = String(new Date().getDay());
-  document.querySelectorAll("[data-zile]").forEach(function (rand) {
-    if (rand.dataset.zile.split(",").includes(azi)) rand.classList.add("azi");
-  });
+const $=id=>document.getElementById(id);
+/* DATE: schimbă aici serviciile, prețurile și programul */
+const SERVICII=[
+  {id:'clasic',n:'Tuns clasic',d:'foarfecă și mașină, 30 de minute',p:150},
+  {id:'fade',n:'Tuns fade',d:'trecere până la piele, 45 de minute',p:180},
+  {id:'barba',n:'Aranjat barbă',d:'contur și prosop cald, 20 de minute',p:100},
+  {id:'ambele',n:'Tuns și barbă',d:'60 de minute',p:230},
+  {id:'copii',n:'Tuns copii',d:'până la 12 ani, 30 de minute',p:120}];
+const PROGRAM=[null,[9,19],[9,19],[9,19],[9,19],[9,19],[10,16]]; // duminică închis
+const ZILE=['Duminică','Luni','Marți','Miercuri','Joi','Vineri','Sâmbătă'];
+const MASINI=[[1,'1 mm'],[3,'3 mm'],[6,'6 mm'],[9,'9 mm'],[12,'12 mm']];
+const FADE=[['nu','Fără fade'],['jos','Puțin'],['mijloc','Până la mijloc'],['sus','Până sus']];
+const VARF=[[20,'2 cm'],[40,'4 cm'],[70,'7 cm']];
+
+const radio=(nume,v,text,ales,sus='')=>`<label class="b"><input type="radio" name="${nume}" value="${v}" ${ales?'checked':''}><span>${sus}${text}</span></label>`;
+$('masini').innerHTML=MASINI.map(m=>radio('m',m[0],m[1],m[0]===6,`<canvas width="200" height="92" data-mm="${m[0]}" aria-hidden="true"></canvas>`)).join('');
+$('fade').innerHTML=FADE.map(m=>radio('fd',m[0],m[1],m[0]==='mijloc')).join('');
+$('varf').innerHTML=VARF.map(m=>radio('v',m[0],m[1],m[0]===40)).join('');
+const val=n=>document.querySelector(`input[name=${n}]:checked`)?.value;
+
+/* smocurile de pe butoane: lungimea părului la scară */
+let sm=7;const rnd=()=>(sm=sm*16807%2147483647)/2147483647;
+document.querySelectorAll('#masini canvas').forEach(c=>{
+  const x=c.getContext('2d'),mm=+c.dataset.mm;
+  x.fillStyle='#d9a07c';x.fillRect(0,74,200,18);
+  x.lineCap='round';
+  for(let i=0;i<150;i++){const a=rnd()*200,l=mm*5*(.86+rnd()*.2);x.strokeStyle=['#22150f','#33211a','#150d0a'][i%3];x.lineWidth=2.6;x.beginPath();x.moveTo(a,77);x.quadraticCurveTo(a+1,77-l*.6,a+l*.16,77-l);x.stroke();}
+});
+
+/* capul văzut din spate */
+const cv=$('cap'),g=cv.getContext('2d');g.scale(2,2);
+const pas=(a,b,v)=>{v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v);};
+const mix=(a,b,t)=>a+(b-a)*t;
+const X=300,TOP=92,CEAFA=428;
+// jumătatea lățimii capului la înălțimea y
+const puncte=[[92,0],[97,38],[108,66],[128,93],[160,117],[200,131],[240,136],[280,135],[320,129],[355,118],[390,99],[420,82],[450,76],[500,78],[530,88]];
+function lat(y){if(y<=92)return 0;for(let i=1;i<puncte.length;i++)if(y<=puncte[i][0]){const[a,b]=puncte[i-1],[c,d]=puncte[i];const t=(y-a)/(c-a);if(i<3)return mix(b,d,Math.sqrt(t));const p0=puncte[i-2],p3=puncte[Math.min(i+1,puncte.length-1)],h=c-a,m1=(d-p0[1])/(c-p0[0])*h,m2=(p3[1]-b)/((p3[0]-a)||1)*h,t2=t*t,t3=t2*t;return (2*t3-3*t2+1)*b+(t3-2*t2+t)*m1+(3*t2-2*t3)*d+(t3-t2)*m2;}return 88;}
+const F={nu:[470,440],jos:[430,330],mijloc:[410,262],sus:[374,205]};
+// lungimea părului în mm la înălțimea y
+function lungime(y,s){
+  const f=1-pas(s.b,s.a,y);            // 1 sus, 0 la piele
+  const lateral=mix(.25,s.m,Math.pow(f,1.5));
+  return mix(lateral,s.v,Math.pow(1-pas(112,268,y),1.6));
+}
+const contur=(y)=>y<300?lat(y):lat(y)*mix(1,.8,pas(300,CEAFA,y));
+sm=4242;
+const fire=[];
+while(fire.length<15000){const y=TOP+rnd()*(CEAFA-TOP),w=contur(y),x=(rnd()*2-1)*w;
+  const jos=CEAFA-10*Math.pow(Math.abs(x)/60,2);if(y>jos)continue;
+  fire.push({x,y,r:rnd(),q:rnd(),t:rnd()});}
+fire.sort((a,b)=>b.y-a.y);
+const NUANTE=['#120b08','#1e130e','#2b1b14','#3b271c','#533827'];
+const fundal=document.createElement('canvas');fundal.width=1200;fundal.height=1320;
+(function(){const b=fundal.getContext('2d');b.scale(2,2);
+  const piele=b.createLinearGradient(160,0,440,0);piele.addColorStop(0,'#b87a58');piele.addColorStop(.3,'#dfa582');piele.addColorStop(.62,'#e3ab88');piele.addColorStop(1,'#a96a4b');
+  // urechile
+  for(const s of[-1,1]){b.save();b.translate(X+s*134,318);b.rotate(s*.13);b.fillStyle=s<0?'#bd7c5b':'#ad6d4e';b.beginPath();b.ellipse(0,0,17,37,0,0,7);b.fill();b.strokeStyle='rgba(95,45,25,.45)';b.lineWidth=3;b.beginPath();b.ellipse(-s*4,2,9,26,0,0,7);b.stroke();b.restore();}
+  b.fillStyle=piele;b.beginPath();b.moveTo(X,92);for(let y=92;y<=560;y+=2)b.lineTo(X+lat(y),y);for(let y=560;y>=92;y-=2)b.lineTo(X-lat(y),y);b.fill();b.save();b.clip();
+  // umbra sub ceafă
+  const u=b.createLinearGradient(0,430,0,540);u.addColorStop(0,'rgba(110,50,25,0)');u.addColorStop(1,'rgba(110,50,25,.42)');b.fillStyle=u;b.fillRect(X-90,430,180,120);b.restore();
+  b.strokeStyle='rgba(120,60,35,.28)';b.lineWidth=5;b.lineCap='round';for(const s of[-1,1]){b.beginPath();b.moveTo(X+s*22,436);b.quadraticCurveTo(X+s*17,480,X+s*28,520);b.stroke();}
+  // pelerina
+  const p=b.createLinearGradient(0,500,0,660);p.addColorStop(0,'#ffffff');p.addColorStop(1,'#cfe1ec');
+  b.fillStyle=p;b.beginPath();b.moveTo(X-92,506);b.bezierCurveTo(X-140,540,X-252,540,X-299,661);b.lineTo(X+299,661);b.bezierCurveTo(X+252,540,X+140,540,X+92,506);b.quadraticCurveTo(X,540,X-92,506);b.fill();
+  b.strokeStyle='rgba(60,110,145,.3)';b.lineWidth=3;for(const[a,c,d]of[[-70,-104,-150],[-34,-46,-60],[38,50,58],[76,118,160],[-104,-160,-206],[106,166,212]]){b.beginPath();b.moveTo(X+a,530);b.quadraticCurveTo(X+c,590,X+d,660);b.stroke();}
+  // gulerul de hârtie
+  b.fillStyle='#fff';b.beginPath();b.moveTo(X-91,494);b.quadraticCurveTo(X,530,X+91,494);b.lineTo(X+94,512);b.quadraticCurveTo(X,550,X-94,512);b.fill();
+  b.strokeStyle='rgba(60,110,145,.35)';b.lineWidth=1.5;b.beginPath();b.moveTo(X-94,512);b.quadraticCurveTo(X,550,X+94,512);b.stroke();
+})();
+function deseneaza(s){
+  g.clearRect(0,0,600,660);g.drawImage(fundal,0,0,600,660);
+  // baza întunecată, cu atât mai densă cu cât părul e mai lung
+  for(let y=TOP-Math.round(s.v*.42);y<CEAFA;y+=2){const L=lungime(Math.max(y,TOP),s),a=Math.pow(pas(.2,8,L),1)*.93;if(a<.01)continue;
+    const yy=mix(y,TOP+ (y-(TOP-s.v*.42))*1.0,1-pas(TOP-s.v*.42,200,y));const w=contur(Math.max(yy,TOP+.5))+L*.1;
+    const gr=y>CEAFA-26?Math.sqrt(Math.max(0,(CEAFA-y)/26)):1;
+    g.fillStyle=`rgba(24,15,11,${a})`;g.fillRect(X-w*gr,y,2*w*gr,2.1);}
+  const pachete=NUANTE.map(()=>[new Path2D,new Path2D]);const puf=new Path2D;
+  const cx=X+16,cy=158;
+  for(const f of fire){const L=lungime(f.y,s)*(.82+f.r*.34);let px=X+f.x,py=f.y;
+    if(L<.9){if(f.q<.3+L*.5){puf.moveTo(px,py);puf.lineTo(px+.4,py+1.4);}continue;}
+    // direcția: din vârtejul creștetului, apoi în jos
+    let dx=px-cx,dy=py-cy;const d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;const rot=.55*(1-pas(20,150,d));const c=Math.cos(rot),n=Math.sin(rot);let ux=dx*c-dy*n,uy=dx*n+dy*c;
+    const j=Math.max(pas(150,285,py),pas(70,128,Math.abs(f.x))*.82);ux=mix(ux,ux*.35,j);uy=mix(uy,1,j);
+    const l=Math.min(L*1.5,50)*(.7+f.q*.45);
+    const ridicat=(1-pas(TOP,170,py))*s.v*.36;px+=(f.x/140)*L*.1;py-=ridicat*(1-Math.abs(f.x)/190);
+    const lum=(f.x/140+1)/2;let k=Math.floor(f.t*3+(Math.exp(-Math.pow((lum-.34)/.17,2))*2.3)*pas(3,14,L));k=Math.min(4,k);
+    const p=pachete[k][L>14?1:0];p.moveTo(px,py);p.quadraticCurveTo(px+ux*l*.55+(f.r-.5)*3,py+uy*l*.5,px+ux*l+(f.t-.5)*5,py+uy*l);}
+  g.lineCap='round';g.strokeStyle='rgba(35,20,13,.5)';g.lineWidth=.9;g.stroke(puf);
+  NUANTE.forEach((c,i)=>{g.strokeStyle=c;g.lineWidth=1;g.stroke(pachete[i][0]);g.lineWidth=1.25;g.stroke(pachete[i][1]);});
+}
+const tinta=()=>{const[a,b]=F[val('fd')];return{m:+val('m'),v:+val('v'),a,b};};
+let stare=tinta(),cadru;
+function anima(){const t=tinta(),s0={...stare},t0=performance.now();cancelAnimationFrame(cadru);
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){stare=t;deseneaza(t);return;}
+  (function f(n){const k=Math.min(1,Math.max(0,(n-t0)/420)),e=1-Math.pow(1-k,4);for(const c in t)stare[c]=mix(s0[c],t[c],e);deseneaza(stare);if(k<1)cadru=requestAnimationFrame(f);})(t0);}
+
+/* prețul, serviciile și programarea */
+const eFade=()=>val('fd')!=='nu';
+const descriere=()=>`lateralele la ${val('m')} mm, ${eFade()?'fade '+{jos:'jos',mijloc:'mediu',sus:'înalt'}[val('fd')]:'fără fade'}, sus ${val('v')/10} cm`;
+function rezumat(){const s=SERVICII[eFade()?1:0];$('pret').textContent=s.p+' lei';$('fel').textContent=s.n+', '+s.d.split(', ')[1];$('cap').setAttribute('aria-label','Desen cu un cap văzut din spate: '+descriere());}
+$('lista').innerHTML=SERVICII.map(s=>`<li><button type="button" data-s="${s.id}"><b>${s.n}</b><small>${s.d}</small><span class="pret">${s.p} lei</span></button></li>`).join('');
+$('serviciu').innerHTML=SERVICII.map((s,i)=>radio('s',s.id,s.n,i===1)).join('');
+const azi=new Date(),zile=[];for(let i=1;zile.length<5;i++){const d=new Date(azi.getFullYear(),azi.getMonth(),azi.getDate()+i);if(PROGRAM[d.getDay()])zile.push(d);}
+const scurt=d=>ZILE[d.getDay()]+' '+d.getDate()+'.'+String(d.getMonth()+1).padStart(2,'0');
+$('zi').innerHTML=zile.map((d,i)=>radio('z',i,scurt(d),i===0)).join('');
+function ore(){const p=PROGRAM[zile[val('z')].getDay()],v=val('o');let o=[];for(let h=p[0];h<p[1];h++)o.push(h+':00');const ales=o.includes(v)?v:o[1];$('ora').innerHTML=o.map(h=>radio('o',h,h,h===ales)).join('');}
+function mesaj(){const s=SERVICII.find(x=>x.id===val('s')),n=$('cine').value.trim();const tuns=['clasic','fade','ambele'].includes(s.id)?`, ${descriere()}`:'';
+  $('mesaj').textContent=`Bună ziua! ${n?'Sunt '+n+' și vreau':'Vreau'} o programare ${scurt(zile[val('z')]).toLowerCase()}, la ${val('o')}: ${s.n.toLowerCase()}${tuns}.`;}
+$('alege').addEventListener('change',()=>{rezumat();anima();if(['clasic','fade'].includes(val('s')))alegeServiciu(eFade()?'fade':'clasic');mesaj();});
+$('alege').addEventListener('submit',e=>e.preventDefault());
+function alegeServiciu(id){document.querySelector(`input[name=s][value=${id}]`).checked=true;}
+$('vreau').addEventListener('click',()=>{alegeServiciu(eFade()?'fade':'clasic');mesaj();});
+$('lista').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;alegeServiciu(b.dataset.s);mesaj();$('programare').scrollIntoView();document.querySelector('input[name=s]:checked').focus({preventScroll:true});});
+$('f').addEventListener('change',e=>{if(e.target.name==='z')ore();mesaj();});
+$('cine').addEventListener('input',()=>{$('gresit').textContent='';mesaj();});
+$('f').addEventListener('submit',e=>{e.preventDefault();if(!$('cine').value.trim()){$('gresit').textContent='Scrie-ți numele, ca să știm pe cine așteptăm.';$('cine').focus();return;}mesaj();document.querySelector('.bilet').scrollIntoView({block:'center'});$('copiaza').focus({preventScroll:true});});
+$('copiaza').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('mesaj').textContent);$('copiaza').textContent='Mesaj copiat';}catch{getSelection().selectAllChildren($('mesaj'));$('copiaza').textContent='Selectat, apasă Ctrl+C';}setTimeout(()=>$('copiaza').textContent='Copiază mesajul',2500);});
+$('zile').innerHTML=[1,2,3,4,5,6,0].map(z=>`<li class="${z===azi.getDay()?'azi':''}"><span>${ZILE[z]}${z===azi.getDay()?', azi':''}</span><span>${PROGRAM[z]?PROGRAM[z].map(h=>h+':00').join(' – '):'închis'}</span></li>`).join('');
+ore();rezumat();mesaj();deseneaza(stare);
 </script>
 </body>
 </html>
