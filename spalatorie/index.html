@@ -12,7 +12,7 @@
 @font-face{font-family:Text;src:url(fonturi/sofia-sans-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:Text;src:url(fonturi/sofia-sans-latin-ext-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
 /* CULORI: negru și o singură culoare neon. Schimbi --neon și se schimbă peste tot */
-:root{--neon:#39ff5a;--negru:#060807;--text:#eef3ef;--linie:#2a322d;--lumina:0 0 18px color-mix(in srgb,var(--neon) 55%,transparent)}
+:root{--neon:#ff4fd8;--negru:#07050a;--text:#eef3ef;--linie:#2f2835;--lumina:0 0 18px color-mix(in srgb,var(--neon) 55%,transparent)}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
 body{font:18px/1.5 Text,"Segoe UI",sans-serif;color:var(--text);background:var(--negru);color-scheme:dark;overflow-x:clip}
@@ -40,7 +40,6 @@ a{color:inherit;text-underline-offset:.2em}
 .cadru img{opacity:0;transition:opacity .35s}
 .cadru img.ales{opacity:1}
 .cadru canvas{touch-action:pan-y;cursor:none}
-.cadru .sub{position:absolute;left:4%;right:3%;top:61%;height:15%;background:radial-gradient(closest-side,var(--neon),color-mix(in srgb,var(--neon) 45%,transparent) 45%,transparent);mix-blend-mode:screen;opacity:.75;pointer-events:none} /* neonul de sub mașină, apare când o speli */
 #laveta{position:absolute;width:clamp(58px,9vw,124px);left:0;top:0;pointer-events:none;opacity:0;transition:opacity .2s;filter:drop-shadow(0 8px 8px rgba(0,0,0,.4))}
 .panou{position:absolute;inset:auto 0 0;padding-block:20px;display:flex;flex-wrap:wrap;align-items:end;gap:16px 28px;color:#fff;background:linear-gradient(transparent,rgba(12,16,14,.82) 45%)}
 fieldset{border:0}
@@ -86,7 +85,7 @@ td{font:800 34px/1 Titlu,sans-serif;white-space:nowrap}
 .fraza{font:900 clamp(42px,6.4vw,92px)/1.42 Titlu,sans-serif;letter-spacing:-.01em;max-width:15em}
 .fraza label{white-space:nowrap}
 .fraza select{field-sizing:content;max-width:100%;font:inherit;line-height:1.08;letter-spacing:inherit;color:var(--neon);background:var(--negru);border:0;box-shadow:inset 0 0 0 3px var(--neon),var(--lumina);border-radius:6px;padding:0 .18em .04em;cursor:pointer;appearance:none;-webkit-appearance:none}
-.fraza select:hover{background:#0d2a14}
+.fraza select:hover{background:#2c0b25}
 .fraza option{color:var(--text);background:#111613;font:18px Text,sans-serif}
 .gata{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-top:44px}
 .gata p{font-size:22px}.gata .pret{font-size:46px;margin-left:6px}
@@ -120,17 +119,16 @@ td{font:800 34px/1 Titlu,sans-serif;white-space:nowrap}
 <p class="demo lat">Site demonstrativ. Spălătoria, prețurile și adresa sunt inventate.</p>
 <header class="sus">
   <div class="bara lat"><a class="nume" href="#">Val</a><nav aria-label="Pagina"><a href="#preturi">Prețuri</a><a href="#unde">Program și adresă</a><a href="#rezerva">Adu mașina</a></nav></div>
-  <div class="cap lat"><h1>Spal-o aici. Apoi adu-o la noi.</h1><p>Spălătorie și detailing auto. Trage cu laveta peste mașină și vezi ce rămâne dedesubt.</p></div>
+  <div class="cap lat"><h1>Spal-o aici. Apoi adu-o la noi.</h1><p>Spălătorie și detailing auto. Ia laveta, șterge spuma și vezi ce rămâne dedesubt.</p></div>
 </header>
 
 <section class="scena" aria-label="Spală mașina">
   <div class="cadru" id="cadru">
-    <img src="spalata.webp" data-f="spalare" alt="Mașina verde, spălată: curată, dar mată și cu zgârieturi fine">
-    <img src="polish.webp" data-f="polish" class="ales" alt="Mașina verde după polish: vopsea lucioasă, cu reflexii clare">
-    <img src="ceramica.webp" data-f="ceramica" alt="Mașina verde cu protecție ceramică: luciu adânc și picături de apă pe caroserie">
-    <div class="sub"></div>
-    <canvas id="murdar" width="1720" height="1097" role="img" aria-label="Mașina plină de praf și noroi, cu «Spală-mă» scris cu degetul"></canvas>
-    <svg id="laveta" viewBox="0 0 120 96" aria-hidden="true"><path d="M10 20Q30 6 58 13T110 14Q118 40 110 62T104 88Q74 80 54 88T12 82Q2 56 10 20Z" fill="#39ff5a"/><path d="M20 28Q48 20 98 26M18 48Q54 40 102 46M22 68Q56 60 98 68" fill="none" stroke="#0c8f27" stroke-width="3" stroke-linecap="round" opacity=".6"/><path d="M10 20Q30 6 58 13T110 14Q118 40 110 62T104 88Q74 80 54 88T12 82Q2 56 10 20Z" fill="none" stroke="#c4ffce" stroke-width="3"/></svg>
+    <img src="spalata.webp" data-f="spalare" alt="Mașina neagră, spălată: curată, dar mată și cu zgârieturi fine">
+    <img src="polish.webp" data-f="polish" class="ales" alt="Mașina neagră după polish: vopsea lucioasă, cu reflexii clare">
+    <img src="ceramica.webp" data-f="ceramica" alt="Mașina neagră cu protecție ceramică: luciu adânc și picături de apă pe caroserie">
+    <canvas id="murdar" width="1720" height="1097" role="img" aria-label="Mașina acoperită de spumă, cu «Spală-mă» scris cu degetul"></canvas>
+    <svg id="laveta" viewBox="0 0 120 96" aria-hidden="true"><path d="M10 20Q30 6 58 13T110 14Q118 40 110 62T104 88Q74 80 54 88T12 82Q2 56 10 20Z" fill="#ff4fd8"/><path d="M20 28Q48 20 98 26M18 48Q54 40 102 46M22 68Q56 60 98 68" fill="none" stroke="#a3157f" stroke-width="3" stroke-linecap="round" opacity=".6"/><path d="M10 20Q30 6 58 13T110 14Q118 40 110 62T104 88Q74 80 54 88T12 82Q2 56 10 20Z" fill="none" stroke="#ffd0f4" stroke-width="3"/></svg>
   </div>
   <div class="panou lat">
     <fieldset><legend>Ce lucrare vrei să vezi?</legend><div class="optiuni" id="lucrare"></div></fieldset>
@@ -142,7 +140,7 @@ td{font:800 34px/1 Titlu,sans-serif;white-space:nowrap}
 <main>
 <section class="vopsele">
   <h2 class="lat">Nu toate mașinile se spală la fel</h2>
-  <article class="alba"><img src="alba.webp" width="1500" height="682" loading="lazy" alt="Decapotabilă albă parcată lângă o clădire veche">
+  <article class="alba"><img src="alba.webp" width="1600" height="731" loading="lazy" alt="Decapotabilă albă, noaptea, sub tuburi de neon oblice">
     <div><h3>Albă</h3><p>Praful de la frâne lasă puncte ruginii pe care șamponul nu le ia. Le dizolvăm întâi, apoi spălăm.</p></div></article>
   <article class="mata"><div><h3>Mată</h3><p>Fără perii și fără polish, altfel apar pete lucioase care nu mai pleacă. O spălăm numai de mână și o protejăm cu ceramică pentru vopsea mată.</p></div>
     <img src="mata.webp" width="1700" height="664" loading="lazy" alt="Coupé gri mat, văzut din lateral, cu etriere galbene"></article>
@@ -162,7 +160,7 @@ td{font:800 34px/1 Titlu,sans-serif;white-space:nowrap}
 </main>
 <footer class="unde lat" id="unde">
   <h2>Spălăm zilnic, de la 8 la 20</h2><p>Strada Exemplu 10, intrarea din curte.<br>Cât lucrăm, ai cafea și Wi-Fi.</p>
-  <small>Exemplu de web design făcut de <a href="../index.html">Uscatu Vlad-Iulius</a>. Fotografii de pe Unsplash: <a href="https://unsplash.com/photos/2e07u8GXe3I">Oli Woodman</a>, <a href="https://unsplash.com/photos/NNbnpjhtbRA">Oleksii Holovachko</a>, <a href="https://unsplash.com/photos/M09yaKs0z1I">Caspar Rae</a>. La mașina verde, murdăria, luciul și neonul sunt adăugate digital.</small>
+  <small>Exemplu de web design făcut de <a href="../index.html">Uscatu Vlad-Iulius</a>. Fotografii de pe Unsplash: <a href="https://unsplash.com/photos/2e07u8GXe3I">Oli Woodman</a>, <a href="https://unsplash.com/photos/NNbnpjhtbRA">Oleksii Holovachko</a>, <a href="https://unsplash.com/photos/M09yaKs0z1I">Caspar Rae</a>. La primele două poze, fundalul, lumina și spuma sunt făcute digital.</small>
 </footer>
 
 <script>
@@ -203,7 +201,7 @@ function frec(x,y,r=88){
 function pune(x,y){const b=cv.getBoundingClientRect();lav.style.opacity=1;lav.style.transform=`translate(${x/1720*b.width}px,${y/1097*b.height}px) translate(-50%,-50%) rotate(${Math.sin(x/90)*9}deg)`;}
 const loc=e=>{const b=cv.getBoundingClientRect();return[(e.clientX-b.left)/b.width*1720,(e.clientY-b.top)/b.height*1097];};
 const raza=()=>cv.getBoundingClientRect().width<700?125:88;
-function curata(){gata=true;const t0=performance.now();g.globalCompositeOperation='destination-out';(function f(n){g.fillStyle='rgba(0,0,0,.14)';g.fillRect(0,0,1720,1097);if(n-t0<500)anim=requestAnimationFrame(f);else{g.clearRect(0,0,1720,1097);lav.style.opacity=0;cv.style.pointerEvents='none';}})(t0);$('tot').textContent='Murdărește-o la loc';}
+function curata(){gata=true;const t0=performance.now();g.globalCompositeOperation='destination-out';(function f(n){g.fillStyle='rgba(0,0,0,.14)';g.fillRect(0,0,1720,1097);if(n-t0<500)anim=requestAnimationFrame(f);else{g.clearRect(0,0,1720,1097);lav.style.opacity=0;cv.style.pointerEvents='none';}})(t0);$('tot').textContent='Pune spuma la loc';}
 cv.addEventListener('pointermove',e=>{if(gata)return;const[x,y]=loc(e);pune(x,y);frec(x,y,raza());if(spalat.size>CASUTE.length*.8)curata();});
 cv.addEventListener('pointerdown',e=>{if(gata)return;inainte=null;const[x,y]=loc(e);pune(x,y);frec(x,y,raza());});
 for(const n of['pointerleave','pointerup','pointercancel'])cv.addEventListener(n,e=>{if(n!=='pointerup'||e.pointerType!=='mouse'){inainte=null;lav.style.opacity=0;}});
