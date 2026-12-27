@@ -55,19 +55,21 @@ label.b input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
 .cat{margin-left:auto;display:flex;align-items:center;gap:22px}
 .pret{font-variant-numeric:tabular-nums;white-space:nowrap}
 .cat .pret{font-size:58px}
-.actiune{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 26px;border:0;border-radius:4px;background:var(--laveta);color:var(--verde);font-weight:750;font-size:19px;text-decoration:none}
+.actiune{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 26px;border:0;border-radius:4px;background:var(--laveta);color:var(--verde);font-weight:750;font-size:19px;text-decoration:none}
 .actiune:hover{background:#ffe45c}
 .tot{min-height:48px;padding:6px 18px;border:2px solid #fff;border-radius:4px;background:rgba(12,16,14,.5);color:#fff;font-weight:650}
 .tot:hover{background:#fff;color:var(--verde)}
 .panou :focus-visible{outline-color:#fff}
 
-/* aceeași bucată de ușă, după fiecare lucrare */
-.luciu{padding-block:clamp(64px,9vw,120px) 0}
-.luciu .lat p{margin-top:16px;max-width:46ch}
-.fasii{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:40px}
-.fasii div{aspect-ratio:1/.82;background-size:400%;background-position:77% 45%}
-.fasii p{padding:18px 24px 0;max-width:36ch}
-.fasii b{display:block;font-size:22px}
+/* două vopsele, două feluri de spălat */
+.vopsele{padding-top:clamp(64px,9vw,120px)}
+.vopsele h2{max-width:none}
+.vopsele h3{font:900 clamp(56px,8vw,120px)/.85 Titlu,sans-serif}
+.vopsele article{display:grid;align-items:end;gap:20px 48px;margin-top:40px}
+.vopsele img{display:block;width:100%;height:auto}
+.alba{grid-template-columns:minmax(0,64fr) minmax(0,36fr);padding-right:max(24px,calc((100vw - 1240px)/2))}
+.mata{grid-template-columns:minmax(0,30fr) minmax(0,70fr);padding-left:max(24px,calc((100vw - 1240px)/2));margin-top:64px!important}
+.vopsele article p{margin-top:16px;font-size:20px;max-width:34ch}
 
 .preturi{padding-block:clamp(64px,9vw,120px)}
 table{width:100%;border-collapse:collapse;margin-top:32px;font-variant-numeric:tabular-nums}
@@ -79,19 +81,16 @@ tbody th small{display:block;font-size:16px;font-weight:400;color:#3c5d50;margin
 td{font:800 34px/1 Titlu,sans-serif;white-space:nowrap}
 .preturi>p{margin-top:18px;max-width:60ch}
 
-.rezerva{background:var(--laveta);padding-block:clamp(64px,9vw,112px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px 72px;align-items:start}
-.rezerva fieldset{margin-top:26px}
-.rezerva label.b input:checked+span{background:var(--verde);color:#fff}
-.rezerva label.b input:focus-visible+span{outline-color:var(--verde)}
-.camp{display:block;margin-top:26px;font-weight:700}
-.camp input{display:block;width:100%;max-width:360px;min-height:52px;margin-top:8px;padding:10px 14px;border:2px solid var(--verde);border-radius:4px;background:#fff;font-weight:400}
-.gresit{font-weight:700;color:#9b1c1c;margin-top:8px}
-.rezerva .actiune{margin-top:26px;background:var(--verde);color:#fff}.rezerva .actiune:hover{background:var(--verde2)}
-.bilet{background:#fff;border-radius:4px;padding:28px;position:sticky;top:24px}
-.bilet h3{font-size:21px}
-.bilet blockquote{margin-block:12px 20px;font-size:20px}
-.bilet button{min-height:48px;padding:8px 20px;border:2px solid var(--verde);border-radius:4px;background:none;font-weight:700}.bilet button:hover{background:var(--fum)}
-.bilet small{display:block;margin-top:16px;font-size:16px;color:#3c5d50}
+.rezerva{background:var(--laveta);padding-block:clamp(72px,10vw,136px)}
+.fraza{font:900 clamp(42px,6.4vw,92px)/1.34 Titlu,sans-serif;letter-spacing:-.01em;max-width:15em}
+.fraza label{white-space:nowrap}
+.fraza select{field-sizing:content;max-width:100%;font:inherit;letter-spacing:inherit;color:#fff;background:var(--verde);border:0;border-radius:6px;padding:0 .18em .04em;cursor:pointer;appearance:none;-webkit-appearance:none}
+.fraza select:hover{background:var(--verde2)}
+.fraza option{font:18px Text,sans-serif}
+.gata{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-top:44px}
+.gata p{font-size:22px}.gata .pret{font-size:46px;margin-left:6px}
+.rezerva .actiune{background:var(--verde);color:#fff}.rezerva .actiune:hover{background:var(--verde2)}
+.nota{margin-top:20px;font-size:16px}
 
 .unde{background:var(--verde);color:#fff;padding-block:clamp(56px,8vw,96px) 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 72px}
 .unde p{font-size:22px;align-self:end}
@@ -103,16 +102,16 @@ td{font:800 34px/1 Titlu,sans-serif;white-space:nowrap}
   .cadru{margin-block:-9.5% -7%}
   .panou{position:relative;background:#1b221f;padding-block:20px 28px}
   .cat{margin-left:0;width:100%;justify-content:space-between}
-  .rezerva,.unde{grid-template-columns:minmax(0,1fr)}
-  .bilet{position:static}
+  .unde,.alba,.mata{grid-template-columns:minmax(0,1fr)}
+  .alba{padding-right:0}.mata{padding-left:0}.vopsele article div{padding-inline:24px}
+  .mata img{order:-1}
 }
 @media(max-width:600px){
   .bara nav a:not(:last-child){display:none}
-  .cadru{margin-block:-9% -11%}.cat .pret{font-size:44px}.cat{gap:12px}
+  .cadru{margin-block:-9% -11%}.cat .pret{font-size:40px}.cat .actiune{padding-inline:20px}.cat{gap:12px}
   .tot{order:-1;width:100%}
   label.b span{padding-inline:15px}
-  .fasii{grid-template-columns:minmax(0,1fr);row-gap:28px}
-  .fasii div{aspect-ratio:1/.6}.fasii p{padding-top:12px}
+  .fraza label{white-space:normal}
   th,td{padding:14px 6px}td{font-size:27px}thead th{font-size:16px}tbody th{font-size:19px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cadru img{transition:none}}
@@ -121,7 +120,7 @@ td{font:800 34px/1 Titlu,sans-serif;white-space:nowrap}
 <body>
 <p class="demo lat">Site demonstrativ. Spălătoria, prețurile și adresa sunt inventate.</p>
 <header class="sus">
-  <div class="bara lat"><a class="nume" href="#">Val</a><nav aria-label="Pagina"><a href="#preturi">Prețuri</a><a href="#unde">Program și adresă</a><a href="#rezerva">Rezervă</a></nav></div>
+  <div class="bara lat"><a class="nume" href="#">Val</a><nav aria-label="Pagina"><a href="#preturi">Prețuri</a><a href="#unde">Program și adresă</a><a href="#rezerva">Adu mașina</a></nav></div>
   <div class="cap lat"><h1>Spal-o aici. Apoi adu-o la noi.</h1><p>Spălătorie și detailing auto. Trage cu laveta peste mașină și vezi ce rămâne dedesubt.</p></div>
 </header>
 
@@ -136,43 +135,34 @@ td{font:800 34px/1 Titlu,sans-serif;white-space:nowrap}
   <div class="panou lat">
     <fieldset><legend>Ce lucrare vrei să vezi?</legend><div class="optiuni" id="lucrare"></div></fieldset>
     <button type="button" class="tot" id="tot">Spală toată mașina</button>
-    <div class="cat"><span class="pret" id="pret" aria-live="polite"></span><a class="actiune" href="#rezerva">Rezervă</a></div>
+    <div class="cat"><span class="pret" id="pret" aria-live="polite"></span><a class="actiune" href="#rezerva">Vreau asta</a></div>
   </div>
 </section>
 
 <main>
-<section class="luciu">
-  <div class="lat"><h2>Aceeași aripă, trei lucrări</h2><p>Spălarea scoate murdăria. Zgârieturile fine rămân, iar pentru ele ai nevoie de polish.</p></div>
-  <div class="fasii">
-    <figure><div style="background-image:url(spalata.webp)" role="img" aria-label="Aripă curată, dar mată"></div><p><b>Spălare</b>Fără praf și noroi. Vopseaua e curată, dar încă mată.</p></figure>
-    <figure><div style="background-image:url(polish.webp)" role="img" aria-label="Aripă lucioasă"></div><p><b>Polish</b>Scoate zgârieturile fine. Frunzele din jur se văd în vopsea ca în oglindă.</p></figure>
-    <figure><div style="background-image:url(ceramica.webp)" role="img" aria-label="Aripă lucioasă cu picături de apă"></div><p><b>Ceramică</b>Un strat dur peste polish. Apa stă în picături și ia praful cu ea.</p></figure>
-  </div>
+<section class="vopsele">
+  <h2 class="lat">Nu toate mașinile se spală la fel</h2>
+  <article class="alba"><img src="alba.webp" width="1500" height="682" loading="lazy" alt="Decapotabilă albă parcată lângă o clădire veche">
+    <div><h3>Albă</h3><p>Praful de la frâne lasă puncte ruginii pe care șamponul nu le ia. Le dizolvăm întâi, apoi spălăm.</p></div></article>
+  <article class="mata"><div><h3>Mată</h3><p>Fără perii și fără polish, altfel apar pete lucioase care nu mai pleacă. O spălăm numai de mână și o protejăm cu ceramică pentru vopsea mată.</p></div>
+    <img src="mata.webp" width="1700" height="664" loading="lazy" alt="Coupé gri mat, văzut din lateral, cu etriere galbene"></article>
 </section>
 
 <section class="preturi lat" id="preturi">
   <h2>Prețuri</h2>
   <table><thead><tr><th scope="col">Lucrarea</th><th scope="col">Sedan</th><th scope="col">SUV</th><th scope="col">Dubă</th></tr></thead><tbody id="tabel"></tbody></table>
-  <p>Prețuri în lei. La polish și ceramică ne uităm întâi la vopsea și îți confirmăm prețul înainte să începem.</p>
+  <p>Sumele sunt în lei. Dacă vopseaua are zgârieturi adânci, îți spunem din start ce se poate scoate și ce nu.</p>
 </section>
 
 <section class="rezerva lat" id="rezerva">
-  <form id="f" novalidate>
-    <h2>Când o aduci?</h2>
-    <fieldset><legend>Mașina</legend><div class="optiuni" id="tip"></div></fieldset>
-    <fieldset><legend>Lucrarea</legend><div class="optiuni" id="lucrare2"></div></fieldset>
-    <fieldset><legend>Ziua</legend><div class="optiuni" id="zi"></div></fieldset>
-    <fieldset><legend>Ora</legend><div class="optiuni" id="ora"></div></fieldset>
-    <label class="camp" for="marca">Marca și modelul<input id="marca" placeholder="Dacia Logan" aria-describedby="gresit"></label>
-    <p class="gresit" id="gresit" role="alert"></p>
-    <button class="actiune" type="submit">Pregătește mesajul</button>
-  </form>
-  <aside class="bilet" aria-live="polite"><h3>Mesajul pentru spălătorie</h3><blockquote id="mesaj"></blockquote><button type="button" id="copiaza">Copiază mesajul</button><small>Acesta este un exemplu, deci mesajul nu pleacă nicăieri. Pe un site real ajunge direct la spălătorie.</small></aside>
+  <p class="fraza"><label>Am <select id="tip"></select></label> <label>și vreau <select id="lucrare2"></select></label>. <label>O aduc <select id="zi"></select></label> <label>la <select id="ora"></select></label>.</p>
+  <div class="gata"><p>Costă <b class="pret" id="cost" aria-live="polite"></b></p><button type="button" class="actiune" id="copiaza">Copiază și trimite pe WhatsApp</button></div>
+  <p class="nota">Mesajul se copiază, dar numărul spălătoriei e inventat, deci aici nu ai cui să-l trimiți.</p>
 </section>
 </main>
 <footer class="unde lat" id="unde">
-  <h2>Deschis zilnic, 8:00 – 20:00</h2><p>Strada Exemplu 10, Chișinău<br>Telefon 0XX XXX XXX</p>
-  <small>Exemplu de web design făcut de <a href="../index.html">Uscatu Vlad-Iulius</a>. Fotografie: <a href="https://unsplash.com/photos/2e07u8GXe3I">Oli Woodman, Unsplash</a>. Murdăria, luciul și picăturile sunt adăugate digital.</small>
+  <h2>Spălăm zilnic, de la 8 la 20</h2><p>Strada Exemplu 10, intrarea din curte.<br>Cât lucrăm, ai cafea și Wi-Fi.</p>
+  <small>Exemplu de web design făcut de <a href="../index.html">Uscatu Vlad-Iulius</a>. Fotografii de pe Unsplash: <a href="https://unsplash.com/photos/2e07u8GXe3I">Oli Woodman</a>, <a href="https://unsplash.com/photos/NNbnpjhtbRA">Oleksii Holovachko</a>, <a href="https://unsplash.com/photos/M09yaKs0z1I">Caspar Rae</a>. La mașina verde, murdăria și luciul sunt adăugate digital.</small>
 </footer>
 
 <script>
@@ -183,17 +173,18 @@ const LUCRARI=[
   {id:'interior',n:'Curățare interior',d:'aspirare, bord, geamuri, 2 ore',p:[400,500,700]},
   {id:'polish',n:'Polish',d:'scoate zgârieturile fine, o zi',p:[2500,3000,3900]},
   {id:'ceramica',n:'Protecție ceramică',d:'polish inclus, două zile',p:[6000,7200,9000]}];
-const TIP=['Sedan','SUV','Dubă'],ORE=['8:00','10:00','12:00','14:00','16:00','18:00'];
+const ORE=['8:00','10:00','12:00','14:00','16:00','18:00'];
 const ZILE=['Duminică','Luni','Marți','Miercuri','Joi','Vineri','Sâmbătă'];
 const lei=n=>n.toLocaleString('ro-RO').replace(/\u00a0/g,'.');
 const radio=(n,v,t,a)=>`<label class="b"><input type="radio" name="${n}" value="${v}" ${a?'checked':''}><span>${t}</span></label>`;
 const val=n=>document.querySelector(`input[name=${n}]:checked`).value;
 $('lucrare').innerHTML=LUCRARI.filter(l=>l.id!=='interior').map(l=>radio('l',l.id,l.n==='Protecție ceramică'?'Ceramică':l.n,l.id==='polish')).join('');
-$('lucrare2').innerHTML=LUCRARI.map(l=>radio('l2',l.id,l.n,l.id==='polish')).join('');
-$('tip').innerHTML=TIP.map((t,i)=>radio('t',i,t,!i)).join('');
-$('ora').innerHTML=ORE.map((o,i)=>radio('o',o,o,i===1)).join('');
 const zile=[...Array(5)].map((_,i)=>{const d=new Date();d.setHours(12);d.setDate(d.getDate()+i+1);return ZILE[d.getDay()]+' '+d.getDate()+'.'+String(d.getMonth()+1).padStart(2,'0');});
-$('zi').innerHTML=zile.map((z,i)=>radio('z',z,z,!i)).join('');
+const opt=(a,ales)=>a.map(([v,t])=>`<option value="${v}" ${v===ales?'selected':''}>${t}</option>`).join('');
+$('tip').innerHTML=opt([[0,'un sedan'],[1,'un SUV'],[2,'o dubă']],0);
+$('lucrare2').innerHTML=opt(LUCRARI.map(l=>[l.id,l.n.toLowerCase()]),'polish');
+$('zi').innerHTML=opt(zile.map(z=>[z.toLowerCase(),z.split(' ')[0].toLowerCase()+' '+z.split(' ')[1]]));
+$('ora').innerHTML=opt(ORE.map(o=>[o,o]),'10:00');
 $('tabel').innerHTML=LUCRARI.map(l=>`<tr><th scope="row">${l.n}<small>${l.d}</small></th>${l.p.map(p=>`<td>${lei(p)}</td>`).join('')}</tr>`).join('');
 
 /* spălatul */
@@ -222,12 +213,14 @@ function singura(){ // laveta trece singură peste toată mașina
 $('tot').addEventListener('click',()=>gata?murdareste():singura());
 
 function arata(){const l=LUCRARI.find(x=>x.id===val('l'));document.querySelectorAll('.cadru img').forEach(i=>i.classList.toggle('ales',i.dataset.f===l.id));$('pret').textContent='de la '+lei(l.p[0])+' lei';}
-function mesaj(){const l=LUCRARI.find(x=>x.id===val('l2')),t=+val('t'),m=$('marca').value.trim();$('mesaj').textContent=`Bună ziua! Vreau ${l.n.toLowerCase()} pentru ${m||'mașina mea'} (${TIP[t]==='SUV'?'SUV':TIP[t].toLowerCase()}), ${val('z').toLowerCase()}, la ${val('o')}. Prețul din site: ${lei(l.p[t])} lei.`;}
-$('lucrare').addEventListener('change',()=>{arata();document.querySelector(`input[name=l2][value=${val('l')}]`).checked=true;mesaj();});
-$('f').addEventListener('change',mesaj);
-$('marca').addEventListener('input',()=>{$('gresit').textContent='';mesaj();});
-$('f').addEventListener('submit',e=>{e.preventDefault();if(!$('marca').value.trim()){$('gresit').textContent='Scrie marca și modelul, ca să știm ce mașină așteptăm.';$('marca').focus();return;}document.querySelector('.bilet').scrollIntoView({block:'center'});$('copiaza').focus({preventScroll:true});});
-$('copiaza').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('mesaj').textContent);$('copiaza').textContent='Mesaj copiat';}catch{getSelection().selectAllChildren($('mesaj'));$('copiaza').textContent='Selectat, apasă Ctrl+C';}setTimeout(()=>$('copiaza').textContent='Copiază mesajul',2500);});
+const alesa=()=>LUCRARI.find(x=>x.id===$('lucrare2').value);
+const mesaj=()=>{$('cost').textContent=lei(alesa().p[+$('tip').value])+' lei';};
+$('lucrare').addEventListener('change',()=>{arata();$('lucrare2').value=val('l');mesaj();});
+document.querySelector('.fraza').addEventListener('change',mesaj);
+$('copiaza').addEventListener('click',async()=>{
+  const t=$('tip').selectedOptions[0].text,m=`Salut! Am ${t} și vreau ${alesa().n.toLowerCase()}. O pot aduce ${$('zi').value}, la ${$('ora').value}? Pe site scrie ${$('cost').textContent}.`;
+  try{await navigator.clipboard.writeText(m);$('copiaza').textContent='Mesajul e copiat';}catch{$('copiaza').textContent='Nu s-a copiat, mai încearcă';}
+  setTimeout(()=>$('copiaza').textContent='Copiază și trimite pe WhatsApp',2500);});
 arata();mesaj();
 </script>
 </body>
