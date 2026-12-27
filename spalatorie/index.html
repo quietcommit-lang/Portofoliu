@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spălătoria Val (site demonstrativ)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;700&display=swap">
+<style>
+/* CULORI: schimbă-le aici și se schimbă în toată pagina */
+:root{color-scheme:light;--bg:#ffffff;--ink:#0d2a30;--muted:#4f6b70;--tq:#00a3b4;--tq2:#06606c;--coral:#d92c4c;--card:#f1fafb;--line:#d4ebee}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black",Arial Black,sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.5vw,46px)}
+a{color:inherit}
+.demo{margin:0;background:var(--card);text-align:center;font-size:14px;padding:6px 16px}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.nav{position:sticky;top:0;z-index:5;background:var(--tq2);color:#fff;padding:10px max(5vw,16px)}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}
+.logo{font-family:"Archivo Black",sans-serif;font-size:22px;text-decoration:none;margin-right:auto}
+.nav a.l{text-decoration:none;font-weight:500;padding:8px 0}
+.nav a.l:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:12px;border:2px solid transparent;font:700 16px Archivo,sans-serif;text-decoration:none;cursor:pointer}
+.btn.c{background:var(--coral);color:#fff}
+.btn.c:hover{background:#b91f3c}
+.btn.g{border-color:#fff;color:#fff}
+.btn.g:hover{background:#ffffff22}
+.btn.n{border-color:var(--line)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.hero{background:#007f8d;color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(46px,6.6vw,84px)}
+.lead{font-size:18px;max-width:30em;margin:18px 0 26px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:30px;padding-top:20px;border-top:1px solid #ffffff55}
+.facts b{display:block;font-size:17px}
+.fig{position:relative;min-height:420px;border-radius:16px;overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.bub{animation:rise 4s linear infinite}
+@keyframes rise{from{transform:translateY(0);opacity:.9}to{transform:translateY(-160px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.bub{animation:none}html{scroll-behavior:auto}}
+.sub{color:var(--muted);margin:10px 0 0;max-width:38em}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 20px}
+.seg button{min-height:46px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px Archivo,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.pkc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.pkc.hot{border:2px solid var(--coral)}
+.pkc .pr{font-family:"Archivo Black",sans-serif;font-size:40px;line-height:1;white-space:nowrap}
+.pkc .pr small{font:500 16px Archivo,sans-serif;color:var(--muted)}
+.pkc ul{margin:0;padding-left:20px;color:var(--muted)}
+.pkc .btn{margin-top:auto}
+.extra{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 32px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row b{white-space:nowrap}
+.book{background:var(--tq2);color:#fff}
+.book .sub{color:#d7f5f8}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+form,.ok{background:var(--bg);color:var(--ink);border-radius:16px;padding:clamp(18px,3vw,30px);display:grid;gap:18px}
+form[hidden]{display:none}
+label,.lab{font-weight:700;font-size:15px;display:block;margin-bottom:6px}
+input,select{width:100%;min-height:48px;font:16px Archivo,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+.slot{min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:500 16px Archivo,sans-serif;cursor:pointer}
+.slot[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#fff}
+.slot:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.sum{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+.sum strong{font-family:"Archivo Black",sans-serif;font-size:24px;white-space:nowrap}
+.err{color:var(--coral);font-weight:700;min-height:1.4em;margin:0}
+.steps{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.steps i{font-style:normal;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--tq2);display:grid;place-items:center;font-family:"Archivo Black",sans-serif;font-size:18px}
+.hours{list-style:none;padding:0;margin:0}
+.hours li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+footer{background:var(--tq2);color:#d7f5f8;font-size:15px}
+.note{font-size:14px;color:var(--muted);margin:14px 0 0}
+@media(max-width:860px){.hero .wrap,.grid2{grid-template-columns:minmax(0,1fr)}.fig{min-height:300px}}
+@media(max-width:600px){.nav a.l{display:none}.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<p class="demo">Site demonstrativ: spălătoria, prețurile și adresa sunt inventate.</p>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="#top">Val</a>
+  <a class="l" href="#preturi">Prețuri</a>
+  <a class="l" href="#contact">Contact</a>
+  <a class="btn c" href="#programare">Rezervă o oră</a>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div>
+    <h1>Spălătoria auto Val</h1>
+    <p class="lead">Spălare exterioară, curățare interior și ceară. Îți rezervi ora online și nu mai stai la coadă.</p>
+    <div class="acts"><a class="btn c" href="#programare">Rezervă online</a><a class="btn g" href="#preturi">Vezi prețurile</a></div>
+    <div class="facts"><div><b>Zilnic 8:00–21:00</b>fără zile libere</div><div><b>4 boxe de spălare</b>Strada Exemplu 10</div></div>
+  </div>
+  <div class="fig" aria-hidden="true">
+    <svg viewBox="0 0 600 440" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#25c3d1"/><stop offset="1" stop-color="#00a3b4"/></linearGradient>
+        <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a83"/><stop offset="1" stop-color="#d93352"/></linearGradient>
+        <linearGradient id="win" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9f6fa"/><stop offset="1" stop-color="#7fcbd6"/></linearGradient>
+      </defs>
+      <rect width="600" height="440" fill="url(#sky)"/>
+      <rect x="40" y="40" width="520" height="26" rx="6" fill="#0d6f7b"/>
+      <g id="jets"></g>
+      <rect x="0" y="372" width="600" height="68" fill="#06505a"/>
+      <ellipse cx="300" cy="400" rx="280" ry="14" fill="#25c3d1" opacity=".35"/>
+      <ellipse cx="300" cy="378" rx="230" ry="16" fill="#000" opacity=".25"/>
+      <path d="M90 330 Q92 280 140 272 L210 262 Q250 200 330 198 Q400 198 440 258 L500 270 Q530 276 530 320 V346 H90 Z" fill="url(#body)"/>
+      <path d="M230 262 Q262 214 326 212 Q384 212 414 260 Z" fill="url(#win)"/>
+      <rect x="318" y="210" width="8" height="52" fill="#d93352"/>
+      <path d="M100 300 H520" stroke="#fff" stroke-opacity=".35" stroke-width="4"/>
+      <rect x="500" y="290" width="26" height="12" rx="4" fill="#fff2b3"/><rect x="92" y="292" width="20" height="12" rx="4" fill="#ffd0d8"/>
+      <circle cx="170" cy="346" r="34" fill="#1b2b2e"/><circle cx="170" cy="346" r="15" fill="#c9d4d6"/>
+      <circle cx="440" cy="346" r="34" fill="#1b2b2e"/><circle cx="440" cy="346" r="15" fill="#c9d4d6"/>
+      <g id="foam" fill="#fff"></g>
+      <g id="bubs"></g>
+    </svg>
+  </div>
+</div></header>
+
+<section class="band" id="preturi"><div class="wrap">
+  <h2>Prețuri pe tipul mașinii</h2>
+  <p class="sub">Alege tipul mașinii și vezi prețul exact. Plătești cash sau cu cardul, la final.</p>
+  <div class="seg" id="seg" role="group" aria-label="Tipul mașinii"></div>
+  <div class="pk" id="pk"></div>
+  <div class="extra" id="extra"></div>
+</div></section>
+
+<section class="book band" id="programare"><div class="wrap grid2">
+  <div>
+    <h2>Rezervă ora și nu stai la coadă</h2>
+    <p class="sub">Vii la ora aleasă, iar boxa e liberă pentru tine.</p>
+    <ol class="steps">
+      <li><i>1</i><div><b>Alegi pachetul și tipul mașinii</b><br>Prețul îl vezi pe loc.</div></li>
+      <li><i>2</i><div><b>Alegi ziua și ora</b><br>Orele ocupate sunt tăiate.</div></li>
+      <li><i>3</i><div><b>Primești confirmarea</b><br>Și vii direct la boxă.</div></li>
+    </ol>
+  </div>
+  <div id="fb">
+    <form id="f" novalidate>
+      <div class="two">
+        <div><label for="car">Tip mașină</label><select id="car"></select></div>
+        <div><label for="pack">Pachet</label><select id="pack"></select></div>
+      </div>
+      <div><label for="date">Data</label><input type="date" id="date"></div>
+      <div><span class="lab">Ora</span><div class="slots" id="slots"></div></div>
+      <div class="two">
+        <div><label for="plate">Număr auto</label><input id="plate" placeholder="ABC 123"></div>
+        <div><label for="phone">Telefon</label><input id="phone" type="tel" placeholder="0XX XXX XXX"></div>
+      </div>
+      <p class="err" id="err" role="alert"></p>
+      <div class="sum"><div>Total: <strong id="tot">0 lei</strong></div><button class="btn c" type="submit">Rezervă</button></div>
+    </form>
+  </div>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap grid2">
+  <div>
+    <h2>Unde ne găsești</h2>
+    <p class="sub">Strada Exemplu 10. Intrare direct din stradă, 4 boxe de spălare.</p>
+  </div>
+  <ul class="hours"><li><span>Luni–Duminică</span><b>8:00–21:00</b></li><li><span>Telefon</span><b>0XX XXX XXX</b></li></ul>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="wrap">Proiect demonstrativ de web design. <a href="../index.html">Înapoi la portofoliu</a></div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+// PREȚURI: schimbă-le aici. k = de câte ori costă mai mult față de sedan
+const cars=[{id:'s',n:'Sedan / hatchback',k:1},{id:'u',n:'SUV / crossover',k:1.25},{id:'m',n:'Microbuz',k:1.6}];
+const packs=[
+  {id:'e',n:'Exterior',b:120,t:20,l:['Spălare cu spumă activă','Clătire și uscare','Jante și praguri']},
+  {id:'c',n:'Complet',b:250,t:45,hot:1,l:['Tot ce e la Exterior','Aspirare interior și portbagaj','Ștergere bord și geamuri']},
+  {id:'p',n:'Premium',b:450,t:80,l:['Tot ce e la Complet','Ceară protectoare','Curățare chimică covorașe']}
+];
+const extras=[['Curățare chimică scaune','de la 600 lei'],['Polish faruri','200 lei'],['Ozonare (miros)','150 lei'],['Spălare motor','180 lei']];
+let car='s',chosen='';
+const price=(p,c)=>Math.round(p.b*cars.find(x=>x.id===c).k/10)*10;
+function render(){
+  $('seg').innerHTML=cars.map(c=>`<button type="button" data-c="${c.id}" aria-pressed="${c.id===car}">${c.n}</button>`).join('');
+  $('pk').innerHTML=packs.map(p=>`<div class="pkc ${p.hot?'hot':''}"><h3>${p.n}</h3><div class="pr">${price(p,car)} <small>lei · ${p.t} min</small></div><ul>${p.l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${p.hot?'c':'n'}" href="#programare" data-p="${p.id}">Rezervă</a></div>`).join('');
+}
+function tot(){const p=packs.find(x=>x.id===$('pack').value),v=price(p,$('car').value);$('tot').textContent=v+' lei';return [p,v];}
+$('extra').innerHTML=extras.map(e=>`<div class="row"><span>${e[0]}</span><b>${e[1]}</b></div>`).join('');
+$('car').innerHTML=cars.map(c=>`<option value="${c.id}">${c.n}</option>`).join('');
+$('pack').innerHTML=packs.map(p=>`<option value="${p.id}">${p.n}</option>`).join('');$('pack').value='c';
+$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;car=b.dataset.c;$('car').value=car;render();tot();$('seg').querySelector(`[data-c="${car}"]`).focus();});
+$('pk').addEventListener('click',e=>{const a=e.target.closest('[data-p]');if(a){$('pack').value=a.dataset.p;tot();}});
+$('car').addEventListener('change',()=>{car=$('car').value;render();tot();});
+$('pack').addEventListener('change',tot);
+
+const iso=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+const d=new Date();$('date').min=iso(d);if(d.getHours()>=20)d.setDate(d.getDate()+1);$('date').value=iso(d);
+// orele ocupate sunt inventate, după dată
+const seed=s=>{let h=3;for(const c of s)h=(h*31+c.charCodeAt(0))%9973;return h;};
+function slots(){
+  const v=$('date').value;if(!v){$('slots').innerHTML='';return;}
+  const now=new Date(),azi=v===iso(now),h=seed(v);let o='';
+  for(let t=480;t<1260;t+=30){
+    const lab=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+    const busy=(t/30+h)%4===0||(azi&&t<=now.getHours()*60+now.getMinutes());
+    o+=`<button type="button" class="slot" data-t="${lab}" aria-pressed="${lab===chosen}" ${busy?'disabled':''}>${lab}</button>`;
+  }
+  $('slots').innerHTML=o;
+}
+$('slots').addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b||b.disabled)return;chosen=b.dataset.t;for(const x of $('slots').children)x.setAttribute('aria-pressed',x===b);});
+$('date').addEventListener('change',()=>{chosen='';slots();});
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const [p,v]=tot(),pl=$('plate').value.trim(),ph=$('phone').value.trim();let m='';
+  if(!chosen)m='Alege o oră liberă.';else if(pl.length<4)m='Scrie numărul mașinii.';else if(ph.replace(/\D/g,'').length<8)m='Scrie un număr de telefon valid.';
+  $('err').textContent=m;if(m)return;
+  const box=document.createElement('div');box.className='ok';
+  const h=document.createElement('h3');h.textContent='Așa arată confirmarea';h.style.fontSize='26px';
+  const t=document.createElement('p');t.textContent=p.n+' · '+cars.find(c=>c.id===$('car').value).n+' · '+pl.toUpperCase()+' · '+$('date').value.split('-').reverse().join('.')+' la '+chosen+' · '+v+' lei';
+  const n=document.createElement('p');n.className='note';n.textContent='Demo: rezervarea nu a fost trimisă nicăieri.';
+  const b=document.createElement('button');b.type='button';b.className='btn c';b.textContent='Altă rezervare';
+  b.addEventListener('click',()=>{box.remove();$('f').hidden=false;chosen='';slots();});
+  box.append(h,t,n,b);$('f').hidden=true;$('fb').append(box);
+});
+
+// desenul: spumă, bule și jeturi de apă
+let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;
+let fo='';for(let i=0;i<38;i++){const x=110+r()*400,mij=x>220&&x<420,y=210+r()*120*(mij?1:.6)+(mij?0:60);fo+=`<circle cx="${x.toFixed(0)}" cy="${Math.min(y,330).toFixed(0)}" r="${(10+r()*18).toFixed(0)}" opacity="${(.75+r()*.25).toFixed(2)}"/>`;}$('foam').innerHTML=fo;
+let bu='';for(let i=0;i<14;i++){const x=80+r()*460,y=200+r()*120,q=4+r()*9;bu+=`<circle class="bub" style="animation-delay:-${(r()*4).toFixed(1)}s" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${q.toFixed(0)}" fill="#fff" fill-opacity=".25" stroke="#fff" stroke-width="2"/>`;}$('bubs').innerHTML=bu;
+let je='';for(let i=0;i<6;i++){const x=90+i*84;je+=`<rect x="${x}" y="66" width="12" height="16" fill="#0d6f7b"/><path d="M${x+6} 82 Q${x-20} 160 ${x-34} 230" stroke="#e6fbfd" stroke-opacity=".7" stroke-width="5" fill="none"/><path d="M${x+6} 82 Q${x+32} 160 ${x+46} 230" stroke="#e6fbfd" stroke-opacity=".5" stroke-width="3" fill="none"/>`;}$('jets').innerHTML=je;
+render();slots();tot();
+</script>
+</body>
+</html>
