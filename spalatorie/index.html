@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spălătoria Val (site demonstrativ)</title>
 <meta name="description" content="Exemplu de site pentru o spălătorie și detailing auto: speli mașina pe ecran, vezi diferența și prețul.">
-<link rel="preload" as="image" href="murdara.webp">
+<link rel="preload" as="image" href="murdara.webp?v=2">
 <style>
 @font-face{font-family:Titlu;src:url(fonturi/sofia-sans-extra-condensed-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:Titlu;src:url(fonturi/sofia-sans-extra-condensed-latin-ext-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
@@ -95,6 +95,10 @@ td{font:800 34px/1 Titlu,sans-serif;white-space:nowrap}
 .unde p{font-size:22px;align-self:end}
 .unde small{grid-column:1/-1;font-size:15px;margin-top:40px}
 
+@media(max-width:1100px){
+  .cadru{margin-block:-9.5% -7%}
+  .panou{position:relative;background:var(--negru);padding-block:20px 28px}
+}
 @media(max-width:900px){
   .cap{flex-direction:column;align-items:start;padding-bottom:20px}.cap p{flex:none;max-width:34ch}
   .cadru{margin-block:-9.5% -7%}
@@ -124,9 +128,9 @@ td{font:800 34px/1 Titlu,sans-serif;white-space:nowrap}
 
 <section class="scena" aria-label="Spală mașina">
   <div class="cadru" id="cadru">
-    <img src="spalata.webp" data-f="spalare" alt="Mașina neagră, spălată: curată, dar mată și cu zgârieturi fine">
-    <img src="polish.webp" data-f="polish" class="ales" alt="Mașina neagră după polish: vopsea lucioasă, cu reflexii clare">
-    <img src="ceramica.webp" data-f="ceramica" alt="Mașina neagră cu protecție ceramică: luciu adânc și picături de apă pe caroserie">
+    <img src="spalata.webp?v=2" data-f="spalare" alt="Mașina neagră, spălată: curată, dar mată și cu zgârieturi fine">
+    <img src="polish.webp?v=2" data-f="polish" class="ales" alt="Mașina neagră după polish: vopsea lucioasă, cu reflexii clare">
+    <img src="ceramica.webp?v=2" data-f="ceramica" alt="Mașina neagră cu protecție ceramică: luciu adânc și picături de apă pe caroserie">
     <canvas id="murdar" width="1720" height="1097" role="img" aria-label="Mașina acoperită de spumă, cu «Spală-mă» scris cu degetul"></canvas>
     <svg id="laveta" viewBox="0 0 120 96" aria-hidden="true"><path d="M10 20Q30 6 58 13T110 14Q118 40 110 62T104 88Q74 80 54 88T12 82Q2 56 10 20Z" fill="#ff4fd8"/><path d="M20 28Q48 20 98 26M18 48Q54 40 102 46M22 68Q56 60 98 68" fill="none" stroke="#a3157f" stroke-width="3" stroke-linecap="round" opacity=".6"/><path d="M10 20Q30 6 58 13T110 14Q118 40 110 62T104 88Q74 80 54 88T12 82Q2 56 10 20Z" fill="none" stroke="#ffd0f4" stroke-width="3"/></svg>
   </div>
@@ -140,10 +144,10 @@ td{font:800 34px/1 Titlu,sans-serif;white-space:nowrap}
 <main>
 <section class="vopsele">
   <h2 class="lat">Nu toate mașinile se spală la fel</h2>
-  <article class="alba"><img src="alba.webp" width="1600" height="731" loading="lazy" alt="Decapotabilă albă, noaptea, sub tuburi de neon oblice">
+  <article class="alba"><img src="alba.webp?v=2" width="1600" height="731" loading="lazy" alt="Decapotabilă albă, noaptea, sub tuburi de neon oblice">
     <div><h3>Albă</h3><p>Praful de la frâne lasă puncte ruginii pe care șamponul nu le ia. Le dizolvăm întâi, apoi spălăm.</p></div></article>
   <article class="mata"><div><h3>Mată</h3><p>Fără perii și fără polish, altfel apar pete lucioase care nu mai pleacă. O spălăm numai de mână și o protejăm cu ceramică pentru vopsea mată.</p></div>
-    <img src="mata.webp" width="1700" height="664" loading="lazy" alt="Coupé gri mat, văzut din lateral, cu etriere galbene"></article>
+    <img src="mata.webp?v=2" width="1700" height="664" loading="lazy" alt="Coupé gri mat, văzut din lateral, cu etriere galbene"></article>
 </section>
 
 <section class="preturi lat" id="preturi">
@@ -191,7 +195,7 @@ let gata=false,anim=0,inainte=null;const spalat=new Set();
 // pătratele care acoperă mașina, ca să știm când e aproape gata
 const CASUTE=[];for(let x=140;x<1660;x+=80)for(let y=(x>500&&x<1060?340:470);y<740;y+=80)CASUTE.push([x,y]);
 function murdareste(){cancelAnimationFrame(anim);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,1720,1097);g.drawImage(poza,0,0,1720,1097);spalat.clear();gata=false;cv.style.pointerEvents='';$('tot').textContent='Spală toată mașina';}
-poza.onload=murdareste;poza.src='murdara.webp';
+poza.onload=murdareste;poza.src='murdara.webp?v=2';
 function frec(x,y,r=88){
   const a=inainte||[x,y],d=Math.hypot(x-a[0],y-a[1]),n=Math.max(1,Math.ceil(d/14));g.globalCompositeOperation='destination-out';
   for(let i=1;i<=n;i++){const px=a[0]+(x-a[0])*i/n,py=a[1]+(y-a[1])*i/n,q=g.createRadialGradient(px,py,r*.45,px,py,r);q.addColorStop(0,'rgba(0,0,0,.9)');q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.beginPath();g.arc(px,py,r,0,7);g.fill();
